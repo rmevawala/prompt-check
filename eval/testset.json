@@ -1,0 +1,587 @@
+{
+ "about": "Labeled prompts for measuring Prompt Clarity Check. 'flags' are phrases a careful reader should mark (Meta Model gaps). 'missing' are essentials not present (goal, input, audience, format, limits, done). Rubric: audience counts only when a reader or user is stated; done counts only when the purpose or decision is stated; input is missing only when the prompt refers to material that is not included. split dev = used to tune rules; split holdout = never looked at while tuning.",
+ "items": [
+  {
+   "id": "d01",
+   "split": "dev",
+   "prompt": "make my linkedin post better and more professional like last time",
+   "flags": [
+    "better",
+    "more professional",
+    "like last time"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d02",
+   "split": "dev",
+   "prompt": "review this and fix the usual issues",
+   "flags": [
+    "the usual issues"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d03",
+   "split": "dev",
+   "prompt": "I want to buy a property now that will take care of me when I retire in 20 years. Where will housing prices be by then? Find me somewhere that will grow and stay safe.",
+   "flags": [
+    "take care of me",
+    "Where will housing prices be",
+    "stay safe"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d04",
+   "split": "dev",
+   "prompt": "Summarize the article below in 5 bullet points for a busy executive. Plain English, under 100 words. Do not add opinions. The goal is to decide whether to read it in full.\n\nArticle: Mortgage rates eased this month as more sellers listed homes, giving buyers more choice in many regions.",
+   "flags": [],
+   "missing": []
+  },
+  {
+   "id": "d05",
+   "split": "dev",
+   "prompt": "Write a nice email to my landlord about the broken heater, keep it short",
+   "flags": [
+    "nice"
+   ],
+   "missing": [
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d06",
+   "split": "dev",
+   "prompt": "Plan a 5 day trip to Portugal for my family in June. Two kids under 10, budget $4,000 not counting flights. We like beaches and food, not museums. Give me a day by day table.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d07",
+   "split": "dev",
+   "prompt": "Help me get healthier",
+   "flags": [
+    "healthier"
+   ],
+   "missing": [
+    "goal",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d08",
+   "split": "dev",
+   "prompt": "Write a cover letter for this job, make it stand out",
+   "flags": [
+    "stand out"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d09",
+   "split": "dev",
+   "prompt": "Explain how mortgages work to my 16 year old in under 200 words, using a pizza example. Avoid jargon.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d10",
+   "split": "dev",
+   "prompt": "Clean up my code and optimize everything",
+   "flags": [
+    "Clean up",
+    "optimize",
+    "everything"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d11",
+   "split": "dev",
+   "prompt": "Give me the best stocks to buy right now that will definitely go up",
+   "flags": [
+    "best",
+    "will definitely go up"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d12",
+   "split": "dev",
+   "prompt": "Rewrite the paragraph below so a non-technical manager can understand it. Keep all the numbers. Under 120 words.\n\nOur ingestion pipeline currently batches events every 30 seconds, which adds up to half a minute of delay before dashboards update.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d13",
+   "split": "dev",
+   "prompt": "Can you do the same thing as before but for the other client",
+   "flags": [
+    "same thing as before",
+    "the other client"
+   ],
+   "missing": [
+    "goal",
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d14",
+   "split": "dev",
+   "prompt": "Create a weekly meal plan for two adults, vegetarian, under $100 a week, no mushrooms, 30 minutes max per dinner. Table with shopping list.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d15",
+   "split": "dev",
+   "prompt": "What's the right way to handle a difficult employee?",
+   "flags": [
+    "the right way",
+    "difficult"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d16",
+   "split": "dev",
+   "prompt": "Make this presentation look more modern and engaging",
+   "flags": [
+    "more modern",
+    "engaging"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d17",
+   "split": "dev",
+   "prompt": "Write a 3-sentence product description for a handmade ceramic mug, for an Etsy listing aimed at coffee lovers. Mention it is dishwasher safe. Do not use the word artisan.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d18",
+   "split": "dev",
+   "prompt": "Fix it, you know what I mean",
+   "flags": [
+    "Fix it",
+    "you know what I mean"
+   ],
+   "missing": [
+    "goal",
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d19",
+   "split": "dev",
+   "prompt": "Compare renting vs buying in Austin for someone earning $90k who plans to stay 4 years. Show a table of monthly costs and the break-even year. Use ranges, not exact predictions.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d20",
+   "split": "dev",
+   "prompt": "Analyze our sales data and tell me what's going on",
+   "flags": [
+    "what's going on"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d21",
+   "split": "dev",
+   "prompt": "Write a toast for my sister's wedding. Funny but not embarrassing, 2 minutes long, mention our trip to Italy and her husband Sam.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d22",
+   "split": "dev",
+   "prompt": "Always respond in a professional tone and never make mistakes",
+   "flags": [
+    "Always",
+    "professional",
+    "never make mistakes"
+   ],
+   "missing": [
+    "goal",
+    "audience",
+    "format",
+    "done"
+   ]
+  },
+  {
+   "id": "d23",
+   "split": "dev",
+   "prompt": "Draft a reply to the email below declining the meeting politely and suggesting next Tuesday instead. Under 80 words.\n\nEmail: Hi, can we meet Thursday at 3 to go over the proposal? Let me know what works for you.",
+   "flags": [],
+   "missing": [
+    "audience",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d24",
+   "split": "dev",
+   "prompt": "Give me some ideas for my business",
+   "flags": [
+    "some ideas",
+    "my business"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d25",
+   "split": "dev",
+   "prompt": "Tell me everything about AI",
+   "flags": [
+    "everything"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d26",
+   "split": "dev",
+   "prompt": "I need a workout plan that actually works",
+   "flags": [
+    "actually works"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d27",
+   "split": "dev",
+   "prompt": "Translate the text below into Spanish for a Mexican audience, informal tone, keep the brand name Lumo in English.\n\nText: Meet Lumo, the lamp that wakes you up gently with light, not noise.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "d28",
+   "split": "dev",
+   "prompt": "Find me a good school for my son",
+   "flags": [
+    "good"
+   ],
+   "missing": [
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d29",
+   "split": "dev",
+   "prompt": "Estimate how much it will cost to renovate a 1990s kitchen of about 150 square feet in Philadelphia, mid-range finishes. Give low, likely and high ranges and list what drives the cost.",
+   "flags": [],
+   "missing": [
+    "audience",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d30",
+   "split": "dev",
+   "prompt": "Write the documentation like we discussed",
+   "flags": [
+    "like we discussed"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d31",
+   "split": "dev",
+   "prompt": "Predict the next big thing in tech",
+   "flags": [
+    "Predict",
+    "next big thing"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "d32",
+   "split": "dev",
+   "prompt": "Polish this resume so it gets me more interviews",
+   "flags": [
+    "Polish"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits"
+   ]
+  },
+  {
+   "id": "h01",
+   "split": "holdout",
+   "prompt": "Make this email sound smarter",
+   "flags": [
+    "sound smarter"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h02",
+   "split": "holdout",
+   "prompt": "Create a budget spreadsheet for a family of four with $6,500 monthly take-home pay. Categories as rows, months as columns, include a 10% savings line. No investment advice.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "h03",
+   "split": "holdout",
+   "prompt": "Tell me if this contract is fair",
+   "flags": [
+    "fair"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h04",
+   "split": "holdout",
+   "prompt": "Write something catchy for our launch",
+   "flags": [
+    "something catchy",
+    "our launch"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h05",
+   "split": "holdout",
+   "prompt": "Recommend three laptops under $1,200 for a college student studying graphic design, with a comparison table of price, weight and screen quality. Skip gaming laptops.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "h06",
+   "split": "holdout",
+   "prompt": "Do the thing we talked about yesterday",
+   "flags": [
+    "the thing we talked about yesterday"
+   ],
+   "missing": [
+    "goal",
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h07",
+   "split": "holdout",
+   "prompt": "Summarize this meeting",
+   "flags": [],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h08",
+   "split": "holdout",
+   "prompt": "Help me understand why my plants keep dying. They're basil and mint on a north-facing windowsill, watered every day. Give me the 3 most likely causes and a fix for each.",
+   "flags": [],
+   "missing": [
+    "audience",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h09",
+   "split": "holdout",
+   "prompt": "Is it a good time to buy a house?",
+   "flags": [
+    "good time"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h10",
+   "split": "holdout",
+   "prompt": "Write a haiku about autumn for a kids' poetry class, no rhyming words, simple vocabulary.",
+   "flags": [],
+   "missing": [
+    "done"
+   ]
+  },
+  {
+   "id": "h11",
+   "split": "holdout",
+   "prompt": "Optimize my morning routine",
+   "flags": [
+    "Optimize",
+    "my morning routine"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "h12",
+   "split": "holdout",
+   "prompt": "As always, keep it brief and make it pop",
+   "flags": [
+    "As always",
+    "make it pop"
+   ],
+   "missing": [
+    "goal",
+    "input",
+    "audience",
+    "limits",
+    "done"
+   ]
+  }
+ ],
+ "label_fixes": [
+  "d23: added 'limits' to missing (no limit is stated; 'under 80 words' is format). Fixed before tuning, per the rubric."
+ ]
+}
