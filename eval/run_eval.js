@@ -5,7 +5,9 @@ const fs = require("fs");
 const path = require("path");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-const js = html.split("<script>")[1].split("</script>")[0].split("const esc =")[0];
+const main = html.split("<script>").map(s => s.split("</script>")[0]).find(s => s.includes("function analyze("));
+if (!main) throw new Error("Could not find the scoring code in index.html");
+const js = main.split("const esc =")[0];
 const { analyze } = new Function(js + "; return { analyze };")();
 
 const split = process.argv[2] || "all";
