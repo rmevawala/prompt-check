@@ -52,9 +52,9 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
 header h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 header p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
-.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
 @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; display: grid; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; display: grid; gap: 14px; align-content: start; }
 label, .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 textarea { width: 100%; min-height: 130px; resize: vertical; font-family: var(--mono); font-size: 14px; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
 textarea:focus, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -77,10 +77,10 @@ mark.future { background: var(--future); }
 .score { display: flex; gap: 16px; align-items: center; }
 .dial { width: 104px; height: 104px; flex: none; }
 .dial text { font-family: var(--display); fill: var(--ink); }
-.score h2 { font-family: var(--display); margin: 0; font-size: 22px; }
+.score .verdict { font-family: var(--display); margin: 0; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.3; }
 .score p { margin: 2px 0 0; color: var(--muted); }
 .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-variant-numeric: tabular-nums; }
-.part { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+.part { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
 .part .ok { color: var(--good); font-weight: 600; }
 .part .no { color: var(--bad); font-weight: 600; }
 ul.flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -102,9 +102,19 @@ header { display: flex; justify-content: space-between; align-items: flex-start;
 ol.steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 2px; }
 ol.steps b { color: var(--ink); font-weight: 600; }
 .help { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
-.part { flex-wrap: wrap; }
 .part small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
-.example-box { border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.example-box { border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.step-h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--display); font-size: 17px; font-weight: 700; }
+.step-h label { font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 700; }
+.num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent); color: var(--panel); font-size: 14px; }
+.fix-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.fix-grid.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.fix-grid:not(.two) .fix-col { max-width: 86ch; }
+.fix-col { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 12px; border: 1px solid transparent; }
+.next { margin-top: auto; justify-self: start; color: var(--accent); font-weight: 600; text-decoration: none; }
+.next:hover { text-decoration: underline; }
+@media (max-width: 820px) { .fix-grid.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .parts { grid-template-columns: minmax(0, 1fr); } .fix-col { padding: 0; } .example-box { padding: 12px; } }
 .example-box pre.out { background: var(--panel); }
 @media (prefers-reduced-motion: no-preference) { .dial circle.arc { transition: stroke-dashoffset 0.4s ease; } }
 </style>
@@ -128,15 +138,16 @@ ol.steps b { color: var(--ink); font-weight: 600; }
   <div class="grid">
     <section class="card">
       <div class="row" style="justify-content: space-between;">
-        <label for="prompt">Your prompt</label>
+        <h2 class="step-h"><span class="num">1</span><label for="prompt">Your prompt</label></h2>
         <div class="row">
           <label for="example" class="label" style="text-transform:none; letter-spacing:0; font-weight:500;">Try an example</label>
           <select id="example"></select>
+          <button id="clear" type="button" class="ghost">Clear</button>
         </div>
       </div>
-      <textarea id="prompt" spellcheck="false"></textarea>
+      <textarea id="prompt" spellcheck="false" placeholder="Type or paste the prompt you were about to send to your AI."></textarea>
       <div class="label">What the AI would have to guess</div>
-      <p class="help">Highlighted words could mean many things. The AI will quietly pick one. Each one costs 8 points.</p>
+      <p class="help">Highlighted words could mean many things. The AI will quietly pick one. Each one takes 8 points off the score.</p>
       <div id="marked" class="marked"></div>
       <div class="legend">
         <span class="l-vague">Vague: better how?</span>
@@ -147,15 +158,16 @@ ol.steps b { color: var(--ink); font-weight: 600; }
       <ul id="flags" class="flags"></ul>
     </section>
 
-    <section class="card" aria-live="polite">
-      <div class="score">
-        <svg class="dial" viewBox="0 0 104 104" role="img" aria-labelledby="scoreText">
+    <section class="card">
+      <h2 class="step-h"><span class="num">2</span>How clear it is</h2>
+      <div class="score" aria-live="polite">
+        <svg class="dial" viewBox="0 0 104 104" aria-hidden="true">
           <circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"></circle>
           <circle id="arc" class="arc" cx="52" cy="52" r="44" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
           <text id="scoreText" x="52" y="60" text-anchor="middle" font-size="28" font-weight="700">0</text>
         </svg>
         <div>
-          <h2 id="verdict">Score</h2>
+          <p id="verdict" class="verdict">Score</p>
           <p id="verdictSub">out of 100</p>
         </div>
       </div>
@@ -163,20 +175,6 @@ ol.steps b { color: var(--ink); font-weight: 600; }
       <div class="label">The six things a good prompt usually has (10 points each)</div>
       <div id="parts" class="parts"></div>
       <div class="part" style="border-bottom:none;"><span>Clarity (40 points, minus 8 each time a marked phrase appears)</span><span id="clarity"></span></div>
-
-      <div class="label">Sharper version</div>
-      <p class="help">Your prompt plus the questions it left open. Replace each [bracket] with your own details. The tool never makes up facts for you.</p>
-      <pre id="sharp" class="out"></pre>
-      <div class="row">
-        <button id="copy" type="button">Copy sharper version</button>
-        <span id="copied" class="label" hidden>Copied</span>
-      </div>
-
-      <div id="exampleBox" class="example-box" hidden>
-        <div class="label">What it could look like, filled in</div>
-        <p class="help">A made-up example, so you can see the difference. Use your own details. <b id="finishedScore"></b></p>
-        <pre id="finished" class="out"></pre>
-      </div>
 
       <details>
         <summary>How the score works</summary>
@@ -188,8 +186,29 @@ ol.steps b { color: var(--ink); font-weight: 600; }
           <li>The rules are simple on purpose. They catch common gaps, not every gap.</li>
         </ul>
       </details>
+      <a class="next" href="#fix">Next: make it sharper &darr;</a>
     </section>
   </div>
+
+  <section class="card" id="fix">
+    <h2 class="step-h"><span class="num">3</span>Make it sharper</h2>
+    <div id="fixGrid" class="fix-grid">
+      <div class="fix-col">
+        <div class="label">Your prompt, with the gaps to fill</div>
+        <p class="help">Copy this, replace each [bracket] with your own details, then send it to your AI. The tool never makes up facts for you.</p>
+        <pre id="sharp" class="out"></pre>
+        <div class="row">
+          <button id="copy" type="button">Copy sharper version</button>
+          <span id="copied" class="label" role="status" hidden>Copied</span>
+        </div>
+      </div>
+      <div id="exampleBox" class="fix-col example-box" hidden>
+        <div class="label">What it could look like, filled in</div>
+        <p class="help">A made-up example, so you can see the difference. <b id="finishedScore"></b></p>
+        <pre id="finished" class="out"></pre>
+      </div>
+    </div>
+  </section>
 
   <footer>Built by Rachna Mevawala. Part 1 of a trust layer for AI: make sure the AI understands you before it acts. <a href="https://github.com/rmevawala/prompt-check">Code and accuracy tests on GitHub</a>.</footer>
 </div>
@@ -313,7 +332,7 @@ function render() {
   $("flags").innerHTML = a.hits.length
     ? a.hits.map(h => `<li class="${h.type}"><b>"${esc(h.text)}"</b><small>${esc(h.q)}</small></li>`).join("")
     : (prompt.trim() ? '<li>No guess words found.</li>' : "");
-  $("parts").innerHTML = a.parts.map(p => `<div class="part"><span>${p.name}</span><span class="${p.ok ? "ok" : "no"}">${p.ok ? "Yes" : "Missing"}</span><small>${esc(p.hint)}</small></div>`).join("");
+  $("parts").innerHTML = a.parts.map(p => `<div class="part"><span>${p.name}</span><span class="${p.ok ? "ok" : "no"}">${p.ok ? "Yes" : "Missing"}</span>${p.ok ? "" : `<small>${esc(p.hint)}</small>`}</div>`).join("");
   $("clarity").textContent = `${a.clarity} / 40`;
   $("scoreText").textContent = a.score;
   $("arc").setAttribute("stroke-dashoffset", (276.46 * (1 - a.score / 100)).toFixed(2));
@@ -324,6 +343,7 @@ function render() {
   const ex = EXAMPLES.find(e => e[1] === prompt);
   $("example").value = ex ? String(EXAMPLES.indexOf(ex)) : "own";
   $("exampleBox").hidden = !(ex && ex[2]);
+  $("fixGrid").classList.toggle("two", !!(ex && ex[2]));
   $("finished").textContent = ex && ex[2] ? ex[2] : "";
   $("finishedScore").textContent = ex && ex[2] ? `Filled in like this, it scores ${analyze(ex[2]).score}.` : "";
 }
@@ -354,6 +374,7 @@ $("theme").addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 $("prompt").addEventListener("input", render);
+$("clear").addEventListener("click", () => { $("prompt").value = ""; render(); $("prompt").focus(); });
 $("copy").addEventListener("click", () => {
   const text = $("sharp").textContent;
   const done = () => { $("copied").hidden = false; setTimeout(() => { $("copied").hidden = true; }, 1500); };
