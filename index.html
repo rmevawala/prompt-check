@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Paste an AI prompt. See what is vague or missing before the AI has to guess. Runs in your browser; nothing is sent anywhere.">
 <title>Prompt Clarity Check</title>
+<script>try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
 /* Layout: a proofreading desk. Prompt on the left, marked up with highlighter colors; the verdict on the right. Stacks on phones. */
 :root {
@@ -97,6 +98,14 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 footer { color: var(--muted); font-size: 13px; }
 footer a { color: var(--accent); }
 .empty { color: var(--muted); font-style: italic; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+ol.steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 2px; }
+ol.steps b { color: var(--ink); font-weight: 600; }
+.help { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
+.part { flex-wrap: wrap; }
+.part small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.example-box { border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.example-box pre.out { background: var(--panel); }
 @media (prefers-reduced-motion: no-preference) { .dial circle.arc { transition: stroke-dashoffset 0.4s ease; } }
 </style>
 </head>
@@ -104,8 +113,16 @@ footer a { color: var(--accent); }
 
 <div class="wrap">
   <header>
-    <h1>Prompt Clarity Check</h1>
-    <p>Paste a prompt before you send it to any AI. It marks the words an AI would have to guess, using the NLP Meta Model, and scores what is missing. Runs in your browser. Nothing is sent anywhere.</p>
+    <div>
+      <h1>Prompt Clarity Check</h1>
+      <p>Check a prompt before you send it to ChatGPT, Claude, Copilot or any AI. It marks the words an AI would have to guess and shows what is missing. It is based on the NLP Meta Model, a set of questions coaches use to find what people leave out when they talk. Runs in your browser. Nothing is sent anywhere.</p>
+      <ol class="steps">
+        <li><b>Type your prompt</b>, or pick an example.</li>
+        <li><b>See what the AI would have to guess</b> and which of the six things a good prompt usually has are missing.</li>
+        <li><b>Copy the sharper version</b>, fill in the [brackets] with your details, and send it to your AI.</li>
+      </ol>
+    </div>
+    <button id="theme" type="button" class="ghost">Light mode</button>
   </header>
 
   <div class="grid">
@@ -119,6 +136,7 @@ footer a { color: var(--accent); }
       </div>
       <textarea id="prompt" spellcheck="false"></textarea>
       <div class="label">What the AI would have to guess</div>
+      <p class="help">Highlighted words could mean many things. The AI will quietly pick one. Each one costs 8 points.</p>
       <div id="marked" class="marked"></div>
       <div class="legend">
         <span class="l-vague">Vague: better how?</span>
@@ -142,15 +160,22 @@ footer a { color: var(--accent); }
         </div>
       </div>
 
-      <div class="label">The six things every prompt needs (10 points each)</div>
+      <div class="label">The six things a good prompt usually has (10 points each)</div>
       <div id="parts" class="parts"></div>
-      <div class="part" style="border-bottom:none;"><span>Clarity (40 points, minus 8 per marked phrase)</span><span id="clarity"></span></div>
+      <div class="part" style="border-bottom:none;"><span>Clarity (40 points, minus 8 each time a marked phrase appears)</span><span id="clarity"></span></div>
 
-      <div class="label">Sharper version (fill in the brackets)</div>
+      <div class="label">Sharper version</div>
+      <p class="help">Your prompt plus the questions it left open. Replace each [bracket] with your own details. The tool never makes up facts for you.</p>
       <pre id="sharp" class="out"></pre>
       <div class="row">
         <button id="copy" type="button">Copy sharper version</button>
         <span id="copied" class="label" hidden>Copied</span>
+      </div>
+
+      <div id="exampleBox" class="example-box" hidden>
+        <div class="label">What it could look like, filled in</div>
+        <p class="help">A made-up example, so you can see the difference. Use your own details. <b id="finishedScore"></b></p>
+        <pre id="finished" class="out"></pre>
       </div>
 
       <details>
@@ -158,7 +183,7 @@ footer a { color: var(--accent); }
         <ul>
           <li>The score comes from fixed rules, not from an AI. The same prompt always gets the same score.</li>
           <li>Coverage, 60 points: goal, input, audience, format, limits, and what done looks like.</li>
-          <li>Clarity, 40 points: 8 points off for each phrase an AI would have to guess.</li>
+          <li>Clarity, 40 points: 8 points off each time a phrase the AI would have to guess appears. A phrase you define right after it (By "nice" I mean ...) does not count.</li>
           <li>The marked phrases follow the NLP Meta Model: deletions (something missing), generalizations (one word standing for everything) and distortions (an assumption stated as fact).</li>
           <li>The rules are simple on purpose. They catch common gaps, not every gap.</li>
         </ul>
@@ -170,11 +195,32 @@ footer a { color: var(--accent); }
 </div>
 
 <script>
+// [menu name, vague prompt, the same prompt filled in with made-up details]
 const EXAMPLES = [
-  ["Retirement property", "I want to buy a property now that will take care of me when I retire in 20 years. Where will housing prices be by then? Find me somewhere that will grow and stay safe."],
-  ["LinkedIn post", "make my linkedin post better and more professional like last time"],
-  ["Code review", "review this and fix the usual issues"],
-  ["A clear one", "Summarize the article below in 5 bullet points for a busy executive. Plain English, under 100 words. Do not add opinions. The goal is to decide whether to read it in full.\n\nArticle: Mortgage rates eased this month as more sellers listed homes, giving buyers more choice in many regions..."]
+  ["Retirement property",
+   "I want to buy a property now that will take care of me when I retire in 20 years. Where will housing prices be by then? Find me somewhere that will grow and stay safe.",
+   "I am 45 and plan to retire in 20 years. I want to buy one rental property now, budget $350,000 with 20% down and a 20 year mortgage, within 2 hours of Austin, Texas.\n\nBy \"take care of me\" I mean rent that covers the mortgage now and about $1,500 a month of income once it is paid off at 65.\nBy \"stay safe\" I mean low flood risk and low crime.\nDo not give me one price. Show ranges and the assumptions behind them.\n\nCompare 3 to 5 towns in a table: typical price, typical rent, main risks. Explain it simply, for a beginner.\nDone means I can pick 2 towns to visit next month.\nBefore answering, tell me what you would still have to guess."],
+  ["Doctor near me",
+   "I need to find the best doctor close to me for my headache",
+   "I have had headaches most days for 2 weeks. I live in Plano, Texas and have Aetna insurance.\n\nFirst, list the warning signs that mean I should get care today or call 911 instead of waiting. My headaches sometimes wake me up and painkillers do not help.\n\nThen find 3 primary care doctors within 10 miles who take Aetna.\nBy \"best\" I mean strong patient reviews and short wait times.\nOnly list doctors you can link to a source. Say clearly if you cannot check insurance or appointment times, so I can call and confirm.\n\nShow a table: name, distance, source link, rating. Explain it simply, for someone with no medical background.\nDone means I can call one of them today.\nBefore answering, tell me what you would still have to guess."],
+  ["Family vacation",
+   "plan a nice vacation for my family, something everyone will enjoy like last time",
+   "Plan a 5 day trip in July for my family: two adults and kids aged 8 and 12. Budget $4,000 total, within 6 hours' drive of Chicago.\n\nBy \"nice\" I mean outdoors, a pool, and one rainy day option.\nBy \"everyone will enjoy\" I mean the kids get a beach or water park and we get one quiet dinner. Skip anything with long lines.\nBy \"like last time\" I mean the opposite: last year we did a city trip and the kids were bored.\n\nGive 3 options in a table: place, drive time, total cost, who it suits.\nDone means we can book by Sunday.\nBefore answering, tell me what you would still have to guess."],
+  ["Job interview",
+   "help me prepare for my interview so I will definitely get the job",
+   "I have a final round interview on Thursday for a Senior Product Manager role at a mid-size healthcare software company.\n\nAsk me 8 likely questions, one at a time. After each answer, score it 1 to 5 and give one tip, under 30 words.\nFocus on stakeholder conflict and prioritization, my weak spots.\nDo not write my answers for me.\nNobody can promise I get the job, so tell me which parts I can control.\nDone means I can tell 3 strong stories without notes.\nBefore answering, tell me what you would still have to guess."],
+  ["Investor pitch",
+   "make my startup pitch stand out to investors",
+   "Rewrite the opening of my pitch below for seed investors who hear 50 pitches a week.\n\nWhat we do: an app that helps small restaurants cut food waste by predicting daily orders.\nBy \"stand out\" I mean it opens with our real number: 12 pilot restaurants cut food waste by 18% in 3 months. Then one clear line on who pays.\nKeep it under 50 words. Do not invent any other numbers.\nDone means I can say it out loud in 20 seconds.\nBefore answering, tell me what you would still have to guess.\n\nMy current opening: We are building an AI platform that revolutionizes the restaurant industry with smart inventory solutions."],
+  ["LinkedIn post",
+   "make my linkedin post better and more professional like last time",
+   "Rewrite my LinkedIn post below for engineering managers.\n\nBy \"better\" I mean a stronger first line and one concrete example.\nBy \"more professional\" I mean no slang and no emojis, but still warm.\nKeep it under 120 words and keep my main point. Do not invent results.\nDone means I can post it today.\nBefore answering, tell me what you would still have to guess.\n\nMy post: We finally shipped the new onboarding flow!! Took forever but the team crushed it, so proud of this team."],
+  ["Code review",
+   "review this and fix the usual issues",
+   "Review the Python function below for bugs.\n\nBy \"the usual issues\" I mean: missing checks for empty or None values, no tests for edge cases, and unclear names.\nList what you find first, then suggest fixes. Write it for my team, who will read it in the pull request. Do not change what the function takes in or returns.\nDone means I can open a pull request today.\nBefore answering, tell me what you would still have to guess.\n\nCode:\ndef total(items):\n    return sum(i.price for i in items)"],
+  ["A clear one",
+   "Summarize the article below in 5 bullet points for a busy executive. Plain English, under 100 words. Do not add opinions. The goal is to decide whether to read it in full.\n\nArticle: Mortgage rates eased this month as more sellers listed homes, giving buyers more choice in many regions...",
+   ""]
 ];
 
 const FLAGS = [
@@ -192,32 +238,42 @@ const FLAGS = [
 
 const ESSENTIALS = [
   { key: "goal", name: "Goal", test: p => /\b(write|summari[sz]e|review|compare|list|explain|draft|analy[sz]e|find|create|build|plan|rewrite|translate|check|recommend|design|calculate|estimate|make|fix|buy|choose|decide|teach|outline|give|tell|handle|polish|clean|optimi[sz]e|predict)\b/i.test(p),
-    fill: "[What exactly should the AI do?]" },
+    hint: "What the AI should do. e.g. compare, summarize, rewrite, find 3 options.",
+    fill: "Task: [what exactly should the AI do? e.g. compare 3 options, rewrite, summarize]" },
   { key: "input", name: "Input", test: p => {
       const refers = /\b(this|attached|below|above|(my|our) (\w+ )?(post|doc|document|code|email|file|resume|draft|deck|report|data|business|presentation|website|app|product)|the (document|documentation|docs|code|file|article|email|data|report)|as before|same thing|the other)\b/i.test(p);
       const hasContent = p.split(/\n/).filter(l => l.trim()).length > 1 || /:\s*\S[\s\S]{60,}/.test(p) || /"[^"]{40,}"/.test(p);
       return !refers || hasContent;
-    }, fill: "Here is the material: [paste it]" },
+    }, hint: "If you mention something (this, my post, the code), paste it in. The AI cannot see it otherwise.",
+    fill: "Here is the material: [paste it, e.g. the post, the code, the article]" },
   { key: "audience", name: "Audience", test: p => {
       const who = "(family|son|daughter|kids?|children|sister|brother|wife|husband|parents?|mom|dad|boss|landlord|manager|managers|executives?|team|clients?|customers?|students?|class|audience|readers?|users?|beginners?|adults|people|guests|recruiters?|investors|board|leadership|stakeholders|lovers|fans|someone|\\d+ year old|non-technical \\w+)";
       return new RegExp(`\\b((for|to|aimed at) (a |an |my |our |the |two |three |four |\\d+ )?(\\w+[- ])?${who}|family of \\w+|audience|readers?|executives?|stakeholders?|leadership|beginners?)\\b`, "i").test(p);
     },
-    fill: "It is for [who will read or use it]." },
+    hint: "Who the answer is for. e.g. just me, my manager, a 10 year old, customers.",
+    fill: "It is for [who will read or use it, e.g. just me, my manager, customers]." },
   { key: "format", name: "Format", test: p => /\b(bullets?|table|\d+[- ](words|sentences?|sentence|points|bullets|items|options|areas|minutes?)|under \d+|paragraph|steps|json|email|one page|list|3 to 5|short|brief|ranges|tone|spreadsheet)\b/i.test(p),
-    fill: "Format: [length and shape, e.g. 5 bullets, a table, under 150 words]." },
+    hint: "The shape and length of the answer. e.g. 5 bullets, a table, under 150 words.",
+    fill: "Format: [shape and length, e.g. 5 bullets, a table, under 150 words]." },
   { key: "limits", name: "Limits", test: p => /\b(do not|don't|avoid|without|only|must not|except|no more than|not|no \w+|skip|never|keep (all|the|my|our|it in)\b)/i.test(p.replace(/\bkeep it (short|brief|simple)\b/gi, "")),
-    fill: "Do not [change or assume anything you must not]." },
-  { key: "done", name: "Done looks like", test: p => /\b(so that|so (i|we|it|they) (can|gets?|will)|in order to|the goal is|success|done when|outcome|to decide|by (monday|tuesday|wednesday|thursday|friday|tomorrow|\d))\b/i.test(p),
-    fill: "Done means: [what a good answer lets you do or decide]." }
+    hint: "What the AI must not do or change. e.g. no jargon, keep my main point, do not invent numbers.",
+    fill: "Do not [what the AI must not do or change, e.g. add jargon, change my main point]." },
+  { key: "done", name: "Done looks like", test: p => /\b(so that|so (i|we|it|they) (can|gets?|will)|in order to|the goal is|success|done when|done means:? *[^[ ]\w*|outcome|to decide|by (monday|tuesday|wednesday|thursday|friday|tomorrow|\d))\b/i.test(p),
+    hint: "What you will do with the answer. e.g. so I can decide by Friday, so I can post it today.",
+    fill: "Done means: [what the answer lets you do, e.g. decide by Friday, post it today]." }
 ];
 
 function analyze(prompt) {
   const hits = [];
+  // A word in quotes that the prompt goes on to define (By "nice" I mean ...) is already answered, so it is not flagged.
+  // Only when real text follows "I mean", not an unfilled [bracket]. Straight and curly quotes both count.
+  const defined = [...prompt.matchAll(/["“]([^"”\n]+)["”]\s*(I|we) mean\b:?\s*(?!\[)\S/gi)].map(m => ({ s: m.index, e: m.index + m[1].length + 2 }));
   for (const f of FLAGS) {
     f.re.lastIndex = 0;
     let m;
     while ((m = f.re.exec(prompt))) {
       const start = m.index, end = m.index + m[0].length;
+      if (defined.some(d => start >= d.s && end <= d.e)) continue;
       if (!hits.some(h => start < h.end && end > h.start)) hits.push({ start, end, text: m[0], type: f.type, q: f.q });
     }
   }
@@ -257,7 +313,7 @@ function render() {
   $("flags").innerHTML = a.hits.length
     ? a.hits.map(h => `<li class="${h.type}"><b>"${esc(h.text)}"</b><small>${esc(h.q)}</small></li>`).join("")
     : (prompt.trim() ? '<li>No guess words found.</li>' : "");
-  $("parts").innerHTML = a.parts.map(p => `<div class="part"><span>${p.name}</span><span class="${p.ok ? "ok" : "no"}">${p.ok ? "Yes" : "Missing"}</span></div>`).join("");
+  $("parts").innerHTML = a.parts.map(p => `<div class="part"><span>${p.name}</span><span class="${p.ok ? "ok" : "no"}">${p.ok ? "Yes" : "Missing"}</span><small>${esc(p.hint)}</small></div>`).join("");
   $("clarity").textContent = `${a.clarity} / 40`;
   $("scoreText").textContent = a.score;
   $("arc").setAttribute("stroke-dashoffset", (276.46 * (1 - a.score / 100)).toFixed(2));
@@ -265,12 +321,38 @@ function render() {
   $("verdict").textContent = a.score >= 75 ? "Clear enough to send" : a.score >= 45 ? "The AI will guess some of this" : "The AI will guess most of this";
   $("verdictSub").textContent = `${a.score} out of 100: ${a.coverage} coverage, ${a.clarity} clarity`;
   $("sharp").textContent = prompt.trim() ? sharpen(prompt, a) : "";
+  const ex = EXAMPLES.find(e => e[1] === prompt);
+  $("example").value = ex ? String(EXAMPLES.indexOf(ex)) : "own";
+  $("exampleBox").hidden = !(ex && ex[2]);
+  $("finished").textContent = ex && ex[2] ? ex[2] : "";
+  $("finishedScore").textContent = ex && ex[2] ? `Filled in like this, it scores ${analyze(ex[2]).score}.` : "";
 }
 
 function $(id) { return document.getElementById(id); }
 
-$("example").innerHTML = EXAMPLES.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join("");
-$("example").addEventListener("change", e => { $("prompt").value = EXAMPLES[+e.target.value][1]; render(); });
+$("example").innerHTML = '<option value="own">Your own prompt</option>' + EXAMPLES.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join("");
+$("example").addEventListener("change", e => {
+  $("prompt").value = e.target.value === "own" ? "" : EXAMPLES[+e.target.value][1];
+  render();
+  if (e.target.value === "own") $("prompt").focus();
+});
+
+// Theme: follows the device until the visitor picks one; the choice is remembered on this device only.
+function effectiveTheme() {
+  return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "dark" ? "Light mode" : "Dark mode";
+}
+const syncThemeLabel = () => { $("theme").textContent = effectiveTheme() === "dark" ? "Light mode" : "Dark mode"; };
+syncThemeLabel();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeLabel);
+$("theme").addEventListener("click", () => {
+  const next = effectiveTheme() === "dark" ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
 $("prompt").addEventListener("input", render);
 $("copy").addEventListener("click", () => {
   const text = $("sharp").textContent;
