@@ -1,0 +1,134 @@
+Check the prompts below before they are sent to an AI. Do not answer them.
+
+Find the words or short phrases a careful listener would have to ask about, using the NLP Meta Model:
+- vague: a word whose meaning the reader would have to guess (better how? by whose standard?)
+- universal: an all-or-nothing word, or an unexplained "usual" (which ones, exactly?)
+- mind: something that assumes the reader already knows it (an earlier conversation, an unnamed person, thing or project)
+- future: asks for a prediction nobody can know
+
+Rules:
+- Copy each phrase exactly as it is written in the prompt, 1 to 5 words.
+- Only flag a phrase if not knowing what it means would really change the answer. A clear prompt gets an empty list.
+- Do not flag a phrase the prompt already explains (for example: By "nice" I mean outdoors).
+- Only flag words that are actually in the prompt, not information that is missing.
+
+Reply with JSON only. Include every prompt id (P1 to P20), with an empty list when there is nothing to flag. Shape:
+{"P1": [{"phrase": "exact words from the prompt", "type": "vague, universal, mind or future", "question": "the question you would ask"}], "P2": []}
+
+Prompt P1:
+<<<
+grade my essay intro out of 10 and tell me what to fix, my teacher is really strict
+
+In todays society, social media is everywhere. Some people think it is good and some people think it is bad. In this essay I will talk about both sides and give my opinion.
+>>>
+
+Prompt P2:
+<<<
+I'm cooking dinner for my in-laws on Saturday, 6 adults, one is vegetarian and nobody eats pork. Budget is about $60. Give me a 3-course menu as a bulleted list with a shopping list underneath, so I can do the shopping Friday night.
+>>>
+
+Prompt P3:
+<<<
+Should I buy a house now or wait till rates go down next year? I'm in Denver, about $85k income, $40k saved.
+>>>
+
+Prompt P4:
+<<<
+I run a small candle shop on Etsy and sales have dropped since summer. I want ideas for a holiday promotion that won't cost much. Please give me 5 ideas as a numbered list, each with a one-line explanation. I don't want to do discounts over 20% because my margins are thin.
+>>>
+
+Prompt P5:
+<<<
+Can you write the follow-up email to the client like we discussed? Mention the new timeline and keep it brief.
+>>>
+
+Prompt P6:
+<<<
+I'm writing a short story and the middle part drags. Can you help me make it more interesting without changing the ending?
+>>>
+
+Prompt P7:
+<<<
+Write a Python function that takes a list of dates as 'YYYY-MM-DD' strings and returns them sorted newest first. Don't use any third-party libraries, just the standard library. Return only the code with a two-line comment at the top. It's for a beginner coding class I teach, so I can show it as an example on Monday.
+>>>
+
+Prompt P8:
+<<<
+which is better for a small apartment, a robot vacuum or a stick vacuum? I have a cat that sheds a lot and hardwood floors. Under $300. Just give me a recommendation and 3 reasons so I can order one this weekend.
+>>>
+
+Prompt P9:
+<<<
+I'm planning a 4-day trip to Lisbon in March with my partner. We don't drive and don't want any tours over 3 hours. Make a day-by-day itinerary in a table (morning, afternoon, evening) for the two of us, so we can decide whether to book the hotel in Alfama or Baixa.
+>>>
+
+Prompt P10:
+<<<
+whats a good place to eat near me tonight thats not too expensive
+>>>
+
+Prompt P11:
+<<<
+Can you tailor my resume summary to this job? Keep it to 3 sentences.
+
+My summary: Marketing coordinator with 4 years of experience running email campaigns and social media for B2B software companies. Comfortable with HubSpot and Google Analytics.
+
+Job: Digital Marketing Manager at a healthcare nonprofit. Must have 5+ years experience, lead a small team, manage paid ads budget, nonprofit experience a plus.
+>>>
+
+Prompt P12:
+<<<
+my 4 year old has started refusing to go to bed and it's turning into a fight every night. we tried everything. what works?
+>>>
+
+Prompt P13:
+<<<
+ok so my roommate and i split everything but the electric bill is confusing me lol. can u figure out what each of us owes
+
+October electric: $142.80
+I was away 9 days of the month, she was home the whole time
+>>>
+
+Prompt P14:
+<<<
+my dog keeps eating grass and then throwing up alot, is this normal? should i be worried
+>>>
+
+Prompt P15:
+<<<
+why does this not work
+
+for i in range(len(items)):
+    if items[i] == None:
+        items.remove(items[i])
+
+it crashes sometimes
+>>>
+
+Prompt P16:
+<<<
+planning my sister's 30th, about 25 people, want it to be fun but not over the top. ideas?
+>>>
+
+Prompt P17:
+<<<
+I've been going to the gym for like 6 months and I'm not seeing results anymore. What should I change? I do the same routine as always, 4 days a week.
+>>>
+
+Prompt P18:
+<<<
+My bathroom fan makes a loud rattling noise when it's on. Is it safe to fix it myself or should I call someone? I only have basic tools. Explain it for someone who's never done electrical work.
+>>>
+
+Prompt P19:
+<<<
+I've had headaches most afternoons for two weeks. I drink a lot of coffee and sit at a computer all day. What could be causing it and when should I see a doctor? Please keep it short and don't diagnose me with anything scary.
+>>>
+
+Prompt P20:
+<<<
+can you reword this so it doesn't sound so harsh, it's going to my whole team
+
+Hi all, I noticed again that the weekly reports were late. This needs to stop. Reports are due Friday by 5pm, no exceptions. If this keeps happening we will have to talk about it individually.
+Thanks, Dana
+>>>

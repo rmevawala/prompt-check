@@ -1,0 +1,33 @@
+{
+  "P1": [{"phrase": "really strict", "type": "vague", "question": "Strict about what: grammar, structure, argument, or originality?"}],
+  "P2": [],
+  "P3": [{"phrase": "rates go down next year", "type": "future", "question": "What makes you expect rates to fall? Nobody can know if they will."}],
+  "P4": [{"phrase": "won't cost much", "type": "vague", "question": "Roughly how much can you spend on the promotion?"}],
+  "P5": [
+    {"phrase": "like we discussed", "type": "mind", "question": "What was discussed? I don't have that conversation."},
+    {"phrase": "the client", "type": "mind", "question": "Who is the client, and what is the project?"},
+    {"phrase": "the new timeline", "type": "mind", "question": "What are the new dates or milestones?"}
+  ],
+  "P6": [{"phrase": "more interesting", "type": "vague", "question": "More interesting how: more tension, faster pacing, more conflict, or better dialogue?"}],
+  "P7": [],
+  "P8": [],
+  "P9": [],
+  "P10": [
+    {"phrase": "good place", "type": "vague", "question": "Good how: what kind of food or atmosphere do you want?"},
+    {"phrase": "near me", "type": "mind", "question": "Where are you located?"},
+    {"phrase": "not too expensive", "type": "vague", "question": "What price range per person is okay?"}
+  ],
+  "P11": [],
+  "P12": [{"phrase": "tried everything", "type": "universal", "question": "What exactly have you tried so far?"}],
+  "P13": [{"phrase": "split everything", "type": "universal", "question": "Do you always split 50/50, or should time away change the share?"}],
+  "P14": [{"phrase": "throwing up alot", "type": "vague", "question": "How often does it happen, and for how long has it been going on?"}],
+  "P15": [{"phrase": "crashes sometimes", "type": "vague", "question": "What error message do you get, and with what input?"}],
+  "P16": [{"phrase": "fun but not over the top", "type": "vague", "question": "What counts as fun for her, and where is the line for over the top: budget, venue, or activities?"}],
+  "P17": [
+    {"phrase": "not seeing results", "type": "vague", "question": "What results are you after: strength, muscle size, weight loss, or endurance?"},
+    {"phrase": "same routine as always", "type": "mind", "question": "What does your current routine include?"}
+  ],
+  "P18": [],
+  "P19": [{"phrase": "a lot of coffee", "type": "vague", "question": "About how many cups a day, and at what times?"}],
+  "P20": []
+}

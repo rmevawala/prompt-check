@@ -1,0 +1,246 @@
+{
+ "about": "Fresh held-back set, 20 prompts, written 2026-12-04 AFTER v3 was finished. Prompts and labels were written by a separate AI agent that was not allowed to open the tool, its word lists or the original test set; it was given only the rubric from testset.json. Labels were reviewed against the rubric and frozen before the tool was run on them for the first time. Same rubric as testset.json. Do not tune rules on this set.",
+ "items": [
+  {
+   "id": "f01",
+   "split": "fresh",
+   "prompt": "can you reword this so it doesn't sound so harsh, it's going to my whole team\n\nHi all, I noticed again that the weekly reports were late. This needs to stop. Reports are due Friday by 5pm, no exceptions. If this keeps happening we will have to talk about it individually.\nThanks, Dana",
+   "flags": [
+    "so harsh"
+   ],
+   "missing": [
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f02",
+   "split": "fresh",
+   "prompt": "I'm cooking dinner for my in-laws on Saturday, 6 adults, one is vegetarian and nobody eats pork. Budget is about $60. Give me a 3-course menu as a bulleted list with a shopping list underneath, so I can do the shopping Friday night.",
+   "flags": [],
+   "missing": []
+  },
+  {
+   "id": "f03",
+   "split": "fresh",
+   "prompt": "I've been going to the gym for like 6 months and I'm not seeing results anymore. What should I change? I do the same routine as always, 4 days a week.",
+   "flags": [
+    "results",
+    "the same routine"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f04",
+   "split": "fresh",
+   "prompt": "I run a small candle shop on Etsy and sales have dropped since summer. I want ideas for a holiday promotion that won't cost much. Please give me 5 ideas as a numbered list, each with a one-line explanation. I don't want to do discounts over 20% because my margins are thin.",
+   "flags": [
+    "won't cost much"
+   ],
+   "missing": [
+    "audience",
+    "done"
+   ]
+  },
+  {
+   "id": "f05",
+   "split": "fresh",
+   "prompt": "why does this not work\n\nfor i in range(len(items)):\n    if items[i] == None:\n        items.remove(items[i])\n\nit crashes sometimes",
+   "flags": [
+    "sometimes"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f06",
+   "split": "fresh",
+   "prompt": "Write a Python function that takes a list of dates as 'YYYY-MM-DD' strings and returns them sorted newest first. Don't use any third-party libraries, just the standard library. Return only the code with a two-line comment at the top. It's for a beginner coding class I teach, so I can show it as an example on Monday.",
+   "flags": [],
+   "missing": []
+  },
+  {
+   "id": "f07",
+   "split": "fresh",
+   "prompt": "whats a good place to eat near me tonight thats not too expensive",
+   "flags": [
+    "good place",
+    "near me",
+    "not too expensive"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "done"
+   ]
+  },
+  {
+   "id": "f08",
+   "split": "fresh",
+   "prompt": "My bathroom fan makes a loud rattling noise when it's on. Is it safe to fix it myself or should I call someone? I only have basic tools. Explain it for someone who's never done electrical work.",
+   "flags": [],
+   "missing": [
+    "format"
+   ]
+  },
+  {
+   "id": "f09",
+   "split": "fresh",
+   "prompt": "my 4 year old has started refusing to go to bed and it's turning into a fight every night. we tried everything. what works?",
+   "flags": [
+    "tried everything"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f10",
+   "split": "fresh",
+   "prompt": "Can you tailor my resume summary to this job? Keep it to 3 sentences.\n\nMy summary: Marketing coordinator with 4 years of experience running email campaigns and social media for B2B software companies. Comfortable with HubSpot and Google Analytics.\n\nJob: Digital Marketing Manager at a healthcare nonprofit. Must have 5+ years experience, lead a small team, manage paid ads budget, nonprofit experience a plus.",
+   "flags": [],
+   "missing": [
+    "audience",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f11",
+   "split": "fresh",
+   "prompt": "I'm writing a short story and the middle part drags. Can you help me make it more interesting without changing the ending?",
+   "flags": [
+    "the middle part",
+    "drags",
+    "more interesting"
+   ],
+   "missing": [
+    "input",
+    "audience",
+    "format",
+    "done"
+   ]
+  },
+  {
+   "id": "f12",
+   "split": "fresh",
+   "prompt": "which is better for a small apartment, a robot vacuum or a stick vacuum? I have a cat that sheds a lot and hardwood floors. Under $300. Just give me a recommendation and 3 reasons so I can order one this weekend.",
+   "flags": [],
+   "missing": [
+    "audience"
+   ]
+  },
+  {
+   "id": "f13",
+   "split": "fresh",
+   "prompt": "my dog keeps eating grass and then throwing up alot, is this normal? should i be worried",
+   "flags": [],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f14",
+   "split": "fresh",
+   "prompt": "I've had headaches most afternoons for two weeks. I drink a lot of coffee and sit at a computer all day. What could be causing it and when should I see a doctor? Please keep it short and don't diagnose me with anything scary.",
+   "flags": [
+    "a lot of coffee",
+    "anything scary"
+   ],
+   "missing": [
+    "audience"
+   ]
+  },
+  {
+   "id": "f15",
+   "split": "fresh",
+   "prompt": "planning my sister's 30th, about 25 people, want it to be fun but not over the top. ideas?",
+   "flags": [
+    "fun",
+    "not over the top"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "done"
+   ]
+  },
+  {
+   "id": "f16",
+   "split": "fresh",
+   "prompt": "Can you write the follow-up email to the client like we discussed? Mention the new timeline and keep it brief.",
+   "flags": [
+    "like we discussed",
+    "the client",
+    "the new timeline"
+   ],
+   "missing": [
+    "input",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f17",
+   "split": "fresh",
+   "prompt": "I'm planning a 4-day trip to Lisbon in March with my partner. We don't drive and don't want any tours over 3 hours. Make a day-by-day itinerary in a table (morning, afternoon, evening) for the two of us, so we can decide whether to book the hotel in Alfama or Baixa.",
+   "flags": [],
+   "missing": []
+  },
+  {
+   "id": "f18",
+   "split": "fresh",
+   "prompt": "grade my essay intro out of 10 and tell me what to fix, my teacher is really strict\n\nIn todays society, social media is everywhere. Some people think it is good and some people think it is bad. In this essay I will talk about both sides and give my opinion.",
+   "flags": [
+    "really strict"
+   ],
+   "missing": [
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f19",
+   "split": "fresh",
+   "prompt": "ok so my roommate and i split everything but the electric bill is confusing me lol. can u figure out what each of us owes\n\nOctober electric: $142.80\nI was away 9 days of the month, she was home the whole time",
+   "flags": [],
+   "missing": [
+    "audience",
+    "format",
+    "limits",
+    "done"
+   ]
+  },
+  {
+   "id": "f20",
+   "split": "fresh",
+   "prompt": "Should I buy a house now or wait till rates go down next year? I'm in Denver, about $85k income, $40k saved.",
+   "flags": [
+    "rates go down next year"
+   ],
+   "missing": [
+    "audience",
+    "format",
+    "limits"
+   ]
+  }
+ ],
+ "label_fixes": []
+}
