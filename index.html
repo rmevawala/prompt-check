@@ -7,7 +7,6 @@
 <title>Prompt Clarity Check</title>
 <script>try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
-/* Layout: a proofreading desk. Prompt on the left, marked up with highlighter colors; the verdict on the right. Stacks on phones. */
 :root {
   --bg: #f7f8f6;
   --panel: #ffffff;
@@ -48,74 +47,93 @@
   --good: #5fd39a; --bad: #ff8f84; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
-header h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
-header p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
-.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
-@media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; display: grid; gap: 14px; align-content: start; }
-label, .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-textarea { width: 100%; min-height: 130px; resize: vertical; font-family: var(--mono); font-size: 14px; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-textarea:focus, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+header h1 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); margin: 0; letter-spacing: -0.01em; line-height: 1.15; }
+header p { margin: 8px 0 0; color: var(--muted); font-size: 17px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.card h2 { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.3; }
+.sub { margin: -8px 0 0; color: var(--muted); font-size: 14.5px; }
+textarea { width: 100%; min-height: 120px; resize: vertical; font-family: var(--mono); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+textarea.small { min-height: 90px; font-size: 14px; }
+textarea:focus, button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: 100%; }
-button { font: inherit; font-weight: 600; border: 1px solid var(--accent); background: var(--accent); color: var(--panel); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.muted { color: var(--muted); font-size: 14px; }
+select { font: inherit; font-size: 14.5px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: 100%; }
+button { font: inherit; font-weight: 600; border: 1px solid var(--accent); background: var(--accent); color: var(--panel); border-radius: 8px; padding: 9px 16px; cursor: pointer; }
 button.ghost { background: transparent; color: var(--accent); }
-.marked { font-family: var(--mono); font-size: 14px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+button.small { padding: 4px 10px; font-size: 13.5px; white-space: nowrap; }
+header button { flex: none; }
+.status { color: var(--accent); font-weight: 600; font-size: 14px; }
+
+/* Result */
+.score { display: flex; gap: 16px; align-items: center; }
+.dial { width: 92px; height: 92px; flex: none; }
+.dial text { font-family: var(--display); fill: var(--ink); }
+.verdict { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1.25; }
+.verdict-sub { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.marked { font-family: var(--mono); font-size: 15px; line-height: 2; white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 mark { color: inherit; border-radius: 3px; padding: 1px 2px; }
 mark.vague { background: var(--vague); }
 mark.universal { background: var(--universal); }
 mark.mind { background: var(--mind); }
 mark.future { background: var(--future); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.legend .l-vague::before { background: var(--vague); }
-.legend .l-universal::before { background: var(--universal); }
-.legend .l-mind::before { background: var(--mind); }
-.legend .l-future::before { background: var(--future); }
-.score { display: flex; gap: 16px; align-items: center; }
-.dial { width: 104px; height: 104px; flex: none; }
-.dial text { font-family: var(--display); fill: var(--ink); }
-.score .verdict { font-family: var(--display); margin: 0; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-.score p { margin: 2px 0 0; color: var(--muted); }
-.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-variant-numeric: tabular-nums; }
-.part { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
-.part .ok { color: var(--good); font-weight: 600; }
-.part .no { color: var(--bad); font-weight: 600; }
-ul.flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-ul.flags li { border-left: 4px solid var(--line); padding: 2px 0 2px 10px; }
-ul.flags li.vague { border-color: var(--vague-ink); }
-ul.flags li.universal { border-color: var(--universal-ink); }
-ul.flags li.mind { border-color: var(--mind-ink); }
-ul.flags li.future { border-color: var(--future-ink); }
-ul.flags b { font-family: var(--mono); font-weight: 500; }
-ul.flags small { display: block; color: var(--muted); }
-pre.out { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-details { color: var(--muted); }
-details summary { cursor: pointer; color: var(--ink); font-weight: 600; }
-details ul { margin: 8px 0 0; padding-left: 18px; }
-footer { color: var(--muted); font-size: 13px; }
+mark.team { background: transparent; box-shadow: inset 0 -3px 0 var(--accent); }
+mark.ai { outline: 2px dashed var(--accent); outline-offset: 1px; }
+.fix-title { margin: 4px 0 0; font-size: 17px; font-weight: 700; }
+ol.fixes { margin: 0; padding: 0; list-style: none; counter-reset: fix; display: grid; gap: 10px; }
+ol.fixes li { counter-increment: fix; display: grid; grid-template-columns: 28px minmax(0, 1fr); overflow-wrap: anywhere; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 10px; background: var(--bg); }
+ol.fixes li::before { content: counter(fix); grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: var(--ink); font-size: 13px; font-weight: 700; }
+ol.fixes li.vague { border-left-color: var(--vague-ink); }
+ol.fixes li.universal { border-left-color: var(--universal-ink); }
+ol.fixes li.mind { border-left-color: var(--mind-ink); }
+ol.fixes li.future { border-left-color: var(--future-ink); }
+ol.fixes li.team, ol.fixes li.missing { border-left-color: var(--accent); }
+ol.fixes .what { font-weight: 600; }
+ol.fixes .what code { font-family: var(--mono); font-weight: 500; }
+mark sup.n { font-family: var(--body); font-size: 10.5px; font-weight: 700; margin-left: 2px; color: var(--muted); }
+ol.fixes .why { color: var(--muted); font-size: 14.5px; }
+ol.fixes .answer { grid-column: 2; margin-top: 6px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+ol.fixes textarea.answer { min-height: 80px; font-family: var(--mono); font-size: 16px; }
+ol.fixes .answer:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+ol.fixes li.answered { border-color: var(--good); }
+ol.fixes li.answered::before { content: "✓"; background: var(--good); color: var(--panel); }
+.tag { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 7px; vertical-align: 1px; }
+button.x { margin-left: 6px; padding: 0 8px; font-size: 12.5px; line-height: 1.6; background: transparent; color: var(--muted); border-color: var(--line); }
+.tip { margin: 0; font-size: 14.5px; color: var(--ink); background: var(--bg); border-radius: 10px; padding: 10px 12px; border: 1px dashed var(--accent); }
+
+/* Clearer prompt */
+pre.out { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 14.5px; line-height: 1.65; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+details { color: var(--ink); }
+details > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details[open] > summary { margin-bottom: 10px; }
+.example pre.out { border-style: dashed; border-color: var(--accent); }
+.howto { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+.howto .step { white-space: nowrap; }
+@media (max-width: 600px) { .howto .step { display: block; white-space: normal; margin-top: 4px; } .howto span[aria-hidden] { display: none; } header > div { min-width: 0; } }
+.howto b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--panel); font-size: 12px; margin-right: 2px; }
+.next-step { padding: 12px; border-radius: 10px; border: 1px solid var(--good); background: var(--bg); font-size: 15px; }
+.next-step a { color: var(--accent); font-weight: 600; }
+
+/* More tools */
+.tools > summary { font-family: var(--display); font-size: 19px; color: var(--ink); }
+.tools-intro { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.tool { border-top: 1px solid var(--line); padding: 14px 0 4px; }
+.tool > summary { color: var(--ink); }
+.tool > summary .one { display: block; font-weight: 400; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.tool-body { display: grid; gap: 10px; }
+.tool-body p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 600px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+label.lab { font-size: 13px; font-weight: 600; color: var(--muted); }
+table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+table.compare th, table.compare td { text-align: left; padding: 6px 8px; border-bottom: 1px dashed var(--line); }
+table.compare th { color: var(--muted); font-weight: 600; }
+.how ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; }
 footer a { color: var(--accent); }
 .empty { color: var(--muted); font-style: italic; }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-ol.steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 2px; }
-ol.steps b { color: var(--ink); font-weight: 600; }
-.help { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
-.part small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
-.example-box { border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
-.step-h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--display); font-size: 17px; font-weight: 700; }
-.step-h label { font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 700; }
-.num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent); color: var(--panel); font-size: 14px; }
-.fix-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.fix-grid.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.fix-grid:not(.two) .fix-col { max-width: 86ch; }
-.fix-col { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 12px; border: 1px solid transparent; }
-.next { margin-top: auto; justify-self: start; color: var(--accent); font-weight: 600; text-decoration: none; }
-.next:hover { text-decoration: underline; }
-@media (max-width: 820px) { .fix-grid.two { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .parts { grid-template-columns: minmax(0, 1fr); } .fix-col { padding: 0; } .example-box { padding: 12px; } }
-.example-box pre.out { background: var(--panel); }
 @media (prefers-reduced-motion: no-preference) { .dial circle.arc { transition: stroke-dashoffset 0.4s ease; } }
 </style>
 </head>
@@ -125,96 +143,147 @@ ol.steps b { color: var(--ink); font-weight: 600; }
   <header>
     <div>
       <h1>Prompt Clarity Check</h1>
-      <p>Check a prompt before you send it to ChatGPT, Claude, Copilot or any AI. It marks the words an AI would have to guess and shows what is missing. It is based on the NLP Meta Model, a set of questions coaches use to find what people leave out when they talk. Runs in your browser. Nothing is sent anywhere.</p>
-      <ol class="steps">
-        <li><b>Type your prompt</b>, or pick an example.</li>
-        <li><b>See what the AI would have to guess</b> and which of the six things a good prompt usually has are missing.</li>
-        <li><b>Copy the sharper version</b>, fill in the [brackets] with your details, and send it to your AI.</li>
-      </ol>
+      <p>Get better answers from ChatGPT or Claude. See what your prompt leaves unclear, and fix it in a minute.</p>
+      <p class="howto"><span class="step"><b>1</b> Paste your prompt <span aria-hidden="true">→</span></span> <span class="step"><b>2</b> Answer a few quick questions <span aria-hidden="true">→</span></span> <span class="step"><b>3</b> Copy your clearer prompt and send it</span></p>
     </div>
-    <button id="theme" type="button" class="ghost">Light mode</button>
+    <button id="theme" type="button" class="ghost small">Light mode</button>
   </header>
 
-  <div class="grid">
-    <section class="card">
-      <div class="row" style="justify-content: space-between;">
-        <h2 class="step-h"><span class="num">1</span><label for="prompt">Your prompt</label></h2>
-        <div class="row">
-          <label for="example" class="label" style="text-transform:none; letter-spacing:0; font-weight:500;">Try an example</label>
-          <select id="example"></select>
-          <button id="clear" type="button" class="ghost">Clear</button>
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1"><label for="prompt">1. Paste your prompt</label></h2>
+    <textarea id="prompt" spellcheck="false" placeholder="Type or paste what you were about to send to your AI."></textarea>
+    <p id="exampleNote" class="muted" style="margin:-6px 0 0;" hidden>This is an example. Replace it with your own prompt.</p>
+    <div class="row">
+      <label for="example" class="muted">Or try an example:</label>
+      <select id="example"></select>
+      <button id="clear" type="button" class="ghost small">Clear</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2">2. What the AI would have to guess, and how to fix it</h2>
+    <div class="score">
+      <svg class="dial" viewBox="0 0 104 104" aria-hidden="true">
+        <circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"></circle>
+        <circle id="arc" class="arc" cx="52" cy="52" r="44" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
+        <text id="scoreText" x="52" y="61" text-anchor="middle" font-size="30" font-weight="700">0</text>
+      </svg>
+      <div>
+        <p id="verdict" class="verdict" aria-live="polite">Score</p>
+        <p id="verdictSub" class="verdict-sub">out of 100</p>
+      </div>
+    </div>
+    <div id="marked" class="marked"></div>
+    <p id="fixTitle" class="fix-title" tabindex="-1"></p>
+    <p id="fixHint" class="muted" style="margin:-8px 0 0;" hidden>Answer each one in its box. Skip any you do not know. Your answers build your clearer prompt in step 3.</p>
+    <ol id="fixList" class="fixes" role="list"></ol>
+    <p id="habitTip" class="tip" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3">3. Your clearer prompt</h2>
+    <p class="sub">Built from your prompt and your answers above. It updates as you type. The tool never makes up facts for you.</p>
+    <pre id="finalPrompt" class="out"></pre>
+    <p id="answeredCount" class="muted" style="margin:-6px 0 0;" role="status"></p>
+    <div class="row">
+      <button id="copy" type="button">Copy to send to your AI</button>
+      <button id="recheck" type="button" class="ghost">Check it again</button>
+    </div>
+    <div id="copied" class="next-step" role="status" hidden>
+      <b id="copiedLead">Copied.</b> Now open your AI, paste it in (Ctrl+V, Cmd+V on a Mac, or press and hold on a phone) and send:
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> ·
+      <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a> ·
+      <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
+      <div id="copiedWarn" class="muted" style="margin-top:6px;"></div>
+    </div>
+    <details id="exampleBox" class="example" hidden>
+      <summary>See it filled in <span id="finishedScore" class="muted"></span></summary>
+      <pre id="finished" class="out"></pre>
+    </details>
+  </section>
+
+  <section class="card">
+    <details id="toolsBox" class="tools">
+      <summary>Want to go further? (optional)</summary>
+      <p class="tools-intro">Everything here works on the prompt you typed in step 1. You do not need any of it. Open one only if its sentence matches what you want.</p>
+
+      <details class="tool">
+        <summary>If your prompt is about code, a decision, or something personal<span class="one">Pick the type. Checks that do not apply to it are skipped, and the score in step 2 updates.</span></summary>
+        <div class="tool-body">
+          <div class="row"><label for="task" class="lab">This prompt is for</label><select id="task"></select></div>
+          <p id="taskNote"></p>
         </div>
-      </div>
-      <textarea id="prompt" spellcheck="false" placeholder="Type or paste the prompt you were about to send to your AI."></textarea>
-      <div class="label">What the AI would have to guess</div>
-      <p class="help">Highlighted words could mean many things. The AI will quietly pick one. Each one takes 8 points off the score.</p>
-      <div id="marked" class="marked"></div>
-      <div class="legend">
-        <span class="l-vague">Vague: better how?</span>
-        <span class="l-universal">All or nothing: which ones?</span>
-        <span class="l-mind">Mind reading: the AI was not there</span>
-        <span class="l-future">Asks for a prediction</span>
-      </div>
-      <ul id="flags" class="flags"></ul>
-    </section>
+      </details>
 
-    <section class="card">
-      <h2 class="step-h"><span class="num">2</span>How clear it is</h2>
-      <div class="score" aria-live="polite">
-        <svg class="dial" viewBox="0 0 104 104" aria-hidden="true">
-          <circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"></circle>
-          <circle id="arc" class="arc" cx="52" cy="52" r="44" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
-          <text id="scoreText" x="52" y="60" text-anchor="middle" font-size="28" font-weight="700">0</text>
-        </svg>
-        <div>
-          <p id="verdict" class="verdict">Score</p>
-          <p id="verdictSub">out of 100</p>
+      <details class="tool">
+        <summary>If you want a second opinion from your own AI<span class="one">Our word list misses things. Your AI can spot more vague words in your prompt. About 1 minute.</span></summary>
+        <div class="tool-body">
+          <p><b>Step 1.</b> Click the button. It copies a short request that includes your prompt from step 1.<br><b>Step 2.</b> Paste it into ChatGPT, Claude or Copilot and send it.<br><b>Step 3.</b> Copy your AI's whole reply and paste it in the box below.<br>Its finds are added to the fix list in step 2 with a dashed outline. Remove any you disagree with. The score still comes from the same rules, and this page sends nothing anywhere.</p>
+          <div class="row">
+            <button id="copyAi" type="button">Copy request for your AI</button>
+            <span id="aiCopied" class="status" role="status" hidden>Copied</span>
+          </div>
+          <textarea id="aiRequestText" class="small" readonly hidden aria-label="Request for your AI. Copying did not work, so select all and copy it from here."></textarea>
+          <label for="aiAnswer" class="lab">Your AI's reply</label>
+          <textarea id="aiAnswer" class="small" spellcheck="false" placeholder="Paste your AI's whole reply here."></textarea>
+          <p id="aiStatus" role="status"></p>
         </div>
-      </div>
+      </details>
 
-      <div class="label">The six things a good prompt usually has (10 points each)</div>
-      <div id="parts" class="parts"></div>
-      <div class="part" style="border-bottom:none;"><span>Clarity (40 points, minus 8 each time a marked phrase appears)</span><span id="clarity"></span></div>
+      <details class="tool">
+        <summary>If you want proof that the clearer prompt gets a better answer<span class="one">Ask your AI both versions, paste both answers, and see which one it handled better.</span></summary>
+        <div class="tool-body">
+          <p><b>Step 1.</b> Send your prompt from step 1 to your AI. Paste its answer in the left box.<br><b>Step 2.</b> Send your clearer prompt from step 3 to the same AI in a new chat. Paste that answer in the right box.<br><b>Step 3.</b> Read the comparison below the boxes.</p>
+          <div class="two-col">
+            <div class="tool-body"><label for="answerA" class="lab">Answer to your original prompt</label><textarea id="answerA" class="small" spellcheck="false"></textarea></div>
+            <div class="tool-body"><label for="answerB" class="lab">Answer to your clearer prompt</label><textarea id="answerB" class="small" spellcheck="false"></textarea></div>
+          </div>
+          <div id="compareOut" aria-live="polite"></div>
+        </div>
+      </details>
 
-      <details>
-        <summary>How the score works</summary>
+      <details class="tool" id="teamBox">
+        <summary>If your team should follow the same prompt rules<span class="one">Write your team's rules once and share them as a link. Everyone's prompts get checked the same way.</span></summary>
+        <div class="tool-body">
+          <p><b>Step 1.</b> Type one rule per line, like the grey example in the box.<br>"avoid: word" flags that word in any prompt. "require: word" means every prompt must include that word (use | for "or").<br><b>Step 2.</b> Your prompt in step 1 is checked against the rules right away.<br><b>Step 3.</b> Click "Copy team link" and send it to your team. Opening it loads the same rules.</p>
+          <p id="teamFromLink" class="status" role="status" hidden>These rules came from a team link. Review them: they are only saved on this device once you edit them. Only use links from people you trust, and never put passwords or private details in a prompt.</p>
+          <textarea id="teamRules" class="small" spellcheck="false" maxlength="2000" aria-label="Team rules" placeholder="avoid: ASAP = Give a date, like Friday 5pm.&#10;avoid: synergy = Say what you will actually do.&#10;require: customer | client = Name the customer."></textarea>
+          <p id="teamStatus" role="status"></p>
+          <div class="row">
+            <button id="teamLink" type="button">Copy team link</button>
+            <span id="teamCopied" class="status" role="status" hidden>Link copied</span>
+          </div>
+          <input id="teamLinkText" type="text" readonly hidden aria-label="Team link. Copying did not work, so select it and copy it from here." style="font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink);">
+        </div>
+      </details>
+
+      <details class="tool">
+        <summary>If you want to see what you usually leave out<span class="one">Every time you copy a clearer prompt, this page notes what was missing. Private: only in this browser.</span></summary>
+        <div class="tool-body">
+          <p id="habitsText"></p>
+          <div class="row"><button id="habitsReset" type="button" class="ghost small">Forget my habits</button></div>
+        </div>
+      </details>
+
+      <details class="tool how">
+        <summary>If you want to know how the score is worked out<span class="one">Fixed rules, not AI. The same prompt always gets the same score.</span></summary>
         <ul>
-          <li>The score comes from fixed rules, not from an AI. The same prompt always gets the same score.</li>
-          <li>Coverage, 60 points: goal, input, audience, format, limits, and what done looks like.</li>
-          <li>Clarity, 40 points: 8 points off each time a phrase the AI would have to guess appears. A phrase you define right after it (By "nice" I mean ...) does not count.</li>
-          <li>The marked phrases follow the NLP Meta Model: deletions (something missing), generalizations (one word standing for everything) and distortions (an assumption stated as fact).</li>
+          <li>Six things a good prompt usually has (10 points each): what to do, the material, who it is for, the shape of the answer, what not to do, and what you will do with it.</li>
+          <li>Clarity (40 points): 8 points off each time a word the AI would have to guess appears. Once you explain a word (your answer in step 2 does this for you), it no longer counts anywhere in the prompt.</li>
+          <li>The guess words follow the NLP Meta Model: vague words, all-or-nothing words, assuming the AI knows something it was not told, and asking for predictions. Plus where/when words like "near me" and "soon".</li>
+          <li>Type of task: a check that does not apply counts as covered. Team "avoid" words cost 8 points like any guess word; "require" items do not change the score.</li>
+          <li>Your AI's suggestions only count if those exact words are in your prompt (up to 6), a short one like "this email" is not charged again when the material is already missing, and you can remove any of them. Your AI never sets the score.</li>
           <li>The rules are simple on purpose. They catch common gaps, not every gap.</li>
         </ul>
       </details>
-      <a class="next" href="#fix">Next: make it sharper &darr;</a>
-    </section>
-  </div>
-
-  <section class="card" id="fix">
-    <h2 class="step-h"><span class="num">3</span>Make it sharper</h2>
-    <div id="fixGrid" class="fix-grid">
-      <div class="fix-col">
-        <div class="label">Your prompt, with the gaps to fill</div>
-        <p class="help">Copy this, replace each [bracket] with your own details, then send it to your AI. The tool never makes up facts for you.</p>
-        <pre id="sharp" class="out"></pre>
-        <div class="row">
-          <button id="copy" type="button">Copy sharper version</button>
-          <span id="copied" class="label" role="status" hidden>Copied</span>
-        </div>
-      </div>
-      <div id="exampleBox" class="fix-col example-box" hidden>
-        <div class="label">What it could look like, filled in</div>
-        <p class="help">A made-up example, so you can see the difference. <b id="finishedScore"></b></p>
-        <pre id="finished" class="out"></pre>
-      </div>
-    </div>
+    </details>
   </section>
 
   <footer>Built by Rachna Mevawala. Part 1 of a trust layer for AI: make sure the AI understands you before it acts. <a href="https://github.com/rmevawala/prompt-check">Code and accuracy tests on GitHub</a>.</footer>
 </div>
 
 <script>
-// [menu name, vague prompt, the same prompt filled in with made-up details]
+// [name, vague prompt, filled-in version]
 const EXAMPLES = [
   ["Retirement property",
    "I want to buy a property now that will take care of me when I retire in 20 years. Where will housing prices be by then? Find me somewhere that will grow and stay safe.",
@@ -252,112 +321,408 @@ const FLAGS = [
   { type: "future", q: "Nobody can know this. Ask for ranges and assumptions, not predictions.",
     re: /\b(where will|will (prices|it|they|the market) be|will (definitely|surely|certainly) \w+( \w+)?|predict|forecast|guarantee(d)?|next big thing)\b/gi },
   { type: "mind", q: "Which one? The AI has never seen it.",
-    re: /\b(my|our) (business|company|startup|product|brand|app)\b/gi }
+    re: /\b(my|our) (business|company|startup|product|brand|app)\b/gi },
+  { type: "vague", q: "Where exactly? The AI does not know where you are. Give a city, area or distance.",
+    re: /\b(near me|close to me|nearby|around here|in my area|local to me)\b/gi },
+  { type: "vague", q: "By when, exactly? Give a date or a time.",
+    re: /\b(asap|soon|sometime|at some point|right away)\b/gi }
 ];
 
+// Essentials a task type can skip. General checks all six.
+const TASKS = {
+  general: { name: "General", skip: [] },
+  code: { name: "Code", skip: ["audience"] },
+  decision: { name: "A decision or research for me", skip: ["audience"] },
+  personal: { name: "Personal help (health, travel, home)", skip: ["audience"] }
+};
+
+// Team rules: "avoid: word = note" or "require: word | other = note".
+function parseTeam(text) {
+  const team = { avoid: [], require: [], ignored: [] };
+  (text || "").split(/\n/).forEach((line, i) => {
+    if (!line.trim()) return;
+    const m = line.match(/^\s*(avoid|require)\s*:\s*([^=]+?)\s*(?:=\s*(.+?))?\s*$/i);
+    const words = m ? m[2].split("|").map(w => w.trim()).filter(w => /[\p{L}\p{N}]/u.test(w) && w.length <= 60) : [];
+    if (!m || !words.length) { team.ignored.push(i + 1); return; }
+    const note = (m[3] || "").slice(0, 160);
+    if (m[1].toLowerCase() === "avoid") words.forEach(word => team.avoid.push({ word, note }));
+    else team.require.push({ word: words[0], words, note });
+  });
+  return team;
+}
+
+// Whole-word match, ignoring case and quote style.
+function hasWords(text, phrase) {
+  for (const m of text.matchAll(phraseRegex(phrase))) {
+    const s = m.index, e = m.index + m[0].length;
+    if (!WORD_CHAR.test(text[s - 1] || "") && !WORD_CHAR.test(text[e] || "")) return true;
+  }
+  return false;
+}
+
+// Simple counts for comparing two answers. Not a grade.
+function compareAnswers(a, b) {
+  const signals = raw => {
+    const t = raw.replace(/\bhttps?:\/\/\S+/gi, " ");               // links are not questions or numbers
+    const body = t.replace(/^\s*\d+[.)]\s+/gm, "");                  // "1." list markers are not specifics
+    return {
+      questions: (t.match(/[^.?!\n]*\?/g) || []).filter(s => /[\p{L}]{2}/u.test(s)).length,
+      hedges: (t.match(/\b(it depends|depends on|might|could be|could vary|generally|typically|in general|assuming|without knowing|hard to say|more (details|information|context))\b/gi) || []).length,
+      specifics: (body.match(/\d[\d,]*(?:\.\d+)?%?/g) || []).length,
+      words: (raw.match(/\S+/g) || []).length
+    };
+  };
+  return { a: signals(a), b: signals(b) };
+}
+
 const ESSENTIALS = [
-  { key: "goal", name: "Goal", test: p => /\b(write|summari[sz]e|review|compare|list|explain|draft|analy[sz]e|find|create|build|plan|rewrite|translate|check|recommend|design|calculate|estimate|make|fix|buy|choose|decide|teach|outline|give|tell|handle|polish|clean|optimi[sz]e|predict)\b/i.test(p),
-    hint: "What the AI should do. e.g. compare, summarize, rewrite, find 3 options.",
-    fill: "Task: [what exactly should the AI do? e.g. compare 3 options, rewrite, summarize]" },
+  { key: "goal", name: "Goal", test: p => /^\s*task:\s*(?!\[)\S/im.test(p) || /\b(write|summari[sz]e|review|compare|list|explain|draft|analy[sz]e|find|create|build|plan|rewrite|translate|check|recommend|design|calculate|estimate|make|fix|buy|choose|decide|teach|outline|give|tell|handle|polish|clean|optimi[sz]e|predict)\b/i.test(p),
+    hint: "What the AI should do. e.g. compare, summarize, rewrite, find 3 options." },
   { key: "input", name: "Input", test: p => {
-      const refers = /\b(this|attached|below|above|(my|our) (\w+ )?(post|doc|document|code|email|file|resume|draft|deck|report|data|business|presentation|website|app|product)|the (document|documentation|docs|code|file|article|email|data|report)|as before|same thing|the other)\b/i.test(p);
-      const hasContent = p.split(/\n/).filter(l => l.trim()).length > 1 || /:\s*\S[\s\S]{60,}/.test(p) || /"[^"]{40,}"/.test(p);
+      const refers = new RegExp(MATERIAL_REF.source, "i").test(p);
+      // Lines this page adds to a clearer prompt are not material.
+      const own = /^\s*(by ".*" (i|we) mean|instead of ".*":|task:|audience:|format:|avoid:|done means:|if anything is unclear)/i;
+      const lines = p.split(/\n/).filter(l => l.trim() && !own.test(l)), rest = lines.join("\n");
+      const hasContent = lines.length > 1 || /:\s*\S[\s\S]{60,}/.test(rest) || /"[^"]{40,}"/.test(rest);
       return !refers || hasContent;
-    }, hint: "If you mention something (this, my post, the code), paste it in. The AI cannot see it otherwise.",
-    fill: "Here is the material: [paste it, e.g. the post, the code, the article]" },
+    }, hint: "If you mention something (this, my post, the code), paste it in. The AI cannot see it otherwise." },
   { key: "audience", name: "Audience", test: p => {
       const who = "(family|son|daughter|kids?|children|sister|brother|wife|husband|parents?|mom|dad|boss|landlord|manager|managers|executives?|team|clients?|customers?|students?|class|audience|readers?|users?|beginners?|adults|people|guests|recruiters?|investors|board|leadership|stakeholders|lovers|fans|someone|\\d+ year old|non-technical \\w+)";
       return new RegExp(`\\b((for|to|aimed at) (a |an |my |our |the |two |three |four |\\d+ )?(\\w+[- ])?${who}|family of \\w+|audience|readers?|executives?|stakeholders?|leadership|beginners?)\\b`, "i").test(p);
     },
-    hint: "Who the answer is for. e.g. just me, my manager, a 10 year old, customers.",
-    fill: "It is for [who will read or use it, e.g. just me, my manager, customers]." },
-  { key: "format", name: "Format", test: p => /\b(bullets?|table|\d+[- ](words|sentences?|sentence|points|bullets|items|options|areas|minutes?)|under \d+|paragraph|steps|json|email|one page|list|3 to 5|short|brief|ranges|tone|spreadsheet)\b/i.test(p),
-    hint: "The shape and length of the answer. e.g. 5 bullets, a table, under 150 words.",
-    fill: "Format: [shape and length, e.g. 5 bullets, a table, under 150 words]." },
+    hint: "Who the answer is for. e.g. just me, my manager, a 10 year old, customers." },
+  { key: "format", name: "Format", test: p => /^\s*format:\s*(?!\[)\S/im.test(p) || /\b(bullets?|table|\d+[- ](words|sentences?|sentence|points|bullets|items|options|areas|minutes?)|under \d+|paragraph|steps|json|email|one page|list|3 to 5|short|brief|ranges|tone|spreadsheet)\b/i.test(p),
+    hint: "The shape and length of the answer. e.g. 5 bullets, a table, under 150 words." },
   { key: "limits", name: "Limits", test: p => /\b(do not|don't|avoid|without|only|must not|except|no more than|not|no \w+|skip|never|keep (all|the|my|our|it in)\b)/i.test(p.replace(/\bkeep it (short|brief|simple)\b/gi, "")),
-    hint: "What the AI must not do or change. e.g. no jargon, keep my main point, do not invent numbers.",
-    fill: "Do not [what the AI must not do or change, e.g. add jargon, change my main point]." },
+    hint: "What the AI must not do or change. e.g. no jargon, keep my main point, do not invent numbers." },
   { key: "done", name: "Done looks like", test: p => /\b(so that|so (i|we|it|they) (can|gets?|will)|in order to|the goal is|success|done when|done means:? *[^[ ]\w*|outcome|to decide|by (monday|tuesday|wednesday|thursday|friday|tomorrow|\d))\b/i.test(p),
-    hint: "What you will do with the answer. e.g. so I can decide by Friday, so I can post it today.",
-    fill: "Done means: [what the answer lets you do, e.g. decide by Friday, post it today]." }
+    hint: "What you will do with the answer. e.g. so I can decide by Friday, so I can post it today." }
 ];
 
-function analyze(prompt) {
+// References to material the prompt should include (used by the Input check).
+const MATERIAL_REF = /\b(this|attached|below|above|(my|our) (\w+ )?(post|doc|document|code|email|file|resume|draft|deck|report|data|business|presentation|website|app|product)|the (document|documentation|docs|code|file|article|email|data|report)|as before|same thing|the other)\b/gi;
+
+const AI_TYPES = ["vague", "universal", "mind", "future"];
+
+function aiRequest(items) {
+  const body = items.map(it => `Prompt ${it.id}:\n<<<\n${it.text}\n>>>`).join("\n\n");
+  return `Check the prompt${items.length > 1 ? "s" : ""} below before ${items.length > 1 ? "they are" : "it is"} sent to an AI. Do not answer ${items.length > 1 ? "them" : "it"}.
+
+Find the words or short phrases a careful listener would have to ask about, using the NLP Meta Model:
+- vague: a word whose meaning the reader would have to guess (better how? by whose standard?)
+- universal: an all-or-nothing word, or an unexplained "usual" (which ones, exactly?)
+- mind: something that assumes the reader already knows it (an earlier conversation, an unnamed person, thing or project)
+- future: asks for a prediction nobody can know
+
+Rules:
+- Copy each phrase exactly as it is written in the prompt, 1 to 5 words.
+- Only flag a phrase if not knowing what it means would really change the answer. A clear prompt gets an empty list.
+- Do not flag a phrase the prompt already explains (for example: By "nice" I mean outdoors).
+- Only flag words that are actually in the prompt, not information that is missing.
+
+Reply with JSON only. Include ${items.length > 1 ? `every prompt id (${items[0].id} to ${items[items.length - 1].id})` : `"${items[0].id}"`}, with an empty list when there is nothing to flag. Shape:
+{"${items[0].id}": [{"phrase": "exact words from the prompt", "type": "vague, universal, mind or future", "question": "the question you would ask"}]${items.length > 1 ? `, "${items[1].id}": []` : ""}}
+
+${body}`;
+}
+
+// Finds the JSON in an AI reply, even inside chat text or a code block.
+function parseAi(text) {
+  const tryParse = s => { try { return JSON.parse(s); } catch (err) { return undefined; } };
+  const wrap = o => Array.isArray(o) ? { P1: o } : (o && typeof o === "object" ? o : null);
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  for (const s of [text.trim(), fence && fence[1].trim()]) {
+    const o = s ? tryParse(s) : undefined;
+    if (o !== undefined && wrap(o)) return wrap(o);
+  }
+  for (const [open, close] of [["{", "}"], ["[", "]"]]) {
+    const ends = [];
+    for (let i = text.length - 1; i >= 0 && ends.length < 20; i--) if (text[i] === close) ends.push(i);
+    for (let s = text.indexOf(open); s >= 0; s = text.indexOf(open, s + 1)) {
+      for (const e of ends) {
+        if (e <= s) break;
+        const o = tryParse(text.slice(s, e + 1));
+        if (o !== undefined && wrap(o)) return wrap(o);
+      }
+    }
+  }
+  return null;
+}
+
+// Matches a phrase ignoring case, quote style and line breaks.
+function phraseRegex(phrase) {
+  const body = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/["“”]/g, "[\"“”]").replace(/\s+/g, "\\s+");
+  return new RegExp(body, "giu");
+}
+const WORD_CHAR = /[\p{L}\p{N}_'’]/u;
+
+function analyze(prompt, aiItems = [], dismissed = [], opts = {}) {
+  const task = TASKS[opts.task] || TASKS.general;
+  const team = opts.team || { avoid: [], require: [] };
   const hits = [];
-  // A word in quotes that the prompt goes on to define (By "nice" I mean ...) is already answered, so it is not flagged.
-  // Only when real text follows "I mean", not an unfilled [bracket]. Straight and curly quotes both count.
+  // A phrase the prompt explains (By "x" I mean ...) is no longer a guess word.
   const defined = [...prompt.matchAll(/["“]([^"”\n]+)["”]\s*(I|we) mean\b:?\s*(?!\[)\S/gi)].map(m => ({ s: m.index, e: m.index + m[1].length + 2 }));
+  const explained = new Set([...prompt.matchAll(/["“]([^"”\n]+)["”]\s*(?:(?:I|we) mean\b:?|:\s*show\b)\s*(?!\[)\S/gi)].map(m => m[1].trim().toLowerCase()));
+  const isExplained = t => explained.has(t.trim().toLowerCase());
+  // Team words first, so the team's note wins.
+  for (const r of team.avoid) {
+    for (const m of prompt.matchAll(phraseRegex(r.word))) {
+      const start = m.index, end = m.index + m[0].length;
+      const wholeWords = !WORD_CHAR.test(prompt[start - 1] || "") && !WORD_CHAR.test(prompt[end] || "");
+      if (!wholeWords || defined.some(d => start >= d.s && end <= d.e) || isExplained(m[0]) || hits.some(h => start < h.end && end > h.start)) continue;
+      hits.push({ start, end, text: m[0], type: "team", q: r.note || "Your team avoids this. Say exactly what you mean." });
+    }
+  }
   for (const f of FLAGS) {
     f.re.lastIndex = 0;
     let m;
     while ((m = f.re.exec(prompt))) {
       const start = m.index, end = m.index + m[0].length;
-      if (defined.some(d => start >= d.s && end <= d.e)) continue;
+      if (defined.some(d => start >= d.s && end <= d.e) || isExplained(m[0])) continue;
       if (!hits.some(h => start < h.end && end > h.start)) hits.push({ start, end, text: m[0], type: f.type, q: f.q });
     }
   }
+  // AI suggestions: whole words only, in the prompt, not explained or removed. Max 6.
+  const gone = dismissed.map(d => d.toLowerCase());
+  // Don't charge a missing-material gap twice.
+  const inputMissing = prompt.trim() && !ESSENTIALS.find(e => e.key === "input").test(prompt);
+  const material = inputMissing ? [...prompt.matchAll(MATERIAL_REF)].map(m => m.index) : [];
+  let added = 0;
+  for (const it of Array.isArray(aiItems) ? aiItems : []) {
+    if (!it || typeof it.phrase !== "string") continue;
+    const phrase = it.phrase.trim().replace(/^["“'‘]+|["”'’.,;:!?]+$/gu, "").trim();
+    const words = phrase.split(/\s+/).filter(Boolean).length;
+    if (!phrase || words > 6 || phrase.length > 60) continue;
+    for (const m of prompt.matchAll(phraseRegex(phrase))) {
+      if (added >= 6) break;
+      const start = m.index, end = m.index + m[0].length;
+      const wholeWords = !WORD_CHAR.test(prompt[start - 1] || "") && !WORD_CHAR.test(prompt[end] || "");
+      const sameGapAsInput = words <= 3 && material.includes(start);
+      if (!wholeWords || gone.includes(m[0].toLowerCase()) || sameGapAsInput || isExplained(m[0]) || defined.some(d => start >= d.s && end <= d.e) || hits.some(h => start < h.end && end > h.start)) continue;
+      const type = AI_TYPES.includes(it.type) ? it.type : "vague";
+      const q = typeof it.question === "string" && it.question.trim() ? it.question.trim().slice(0, 160) : FLAGS.find(f => f.type === type).q;
+      hits.push({ start, end, text: m[0], type, q, ai: true });
+      added++;
+    }
+  }
   hits.sort((a, b) => a.start - b.start);
-  const parts = ESSENTIALS.map(e => ({ ...e, ok: prompt.trim() ? e.test(prompt) : false }));
+  const parts = ESSENTIALS.map(e => {
+    const present = prompt.trim() ? e.test(prompt) : false;
+    const notNeeded = task.skip.includes(e.key) && !present;
+    return { ...e, notNeeded, ok: present || (notNeeded && !!prompt.trim()) };
+  });
   const coverage = parts.filter(p => p.ok).length * 10;
   const clarity = prompt.trim() ? Math.max(0, 40 - 8 * hits.length) : 0;
-  return { hits, parts, coverage, clarity, score: coverage + clarity };
+  // Team requirements are asked about but not scored.
+  const teamMissing = prompt.trim() ? team.require.filter(r => !(r.words || [r.word]).some(w => hasWords(prompt, w))) : [];
+  return { hits, parts, coverage, clarity, score: coverage + clarity, teamMissing };
 }
 
-function sharpen(prompt, a) {
-  const lines = [prompt.trim(), ""];
-  const seen = new Set();
-  for (const h of a.hits) {
-    const key = h.text.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    lines.push(h.type === "future"
-      ? `Instead of "${h.text}": show [ranges and the assumptions behind them], not a prediction.`
-      : `By "${h.text}" I mean [say exactly what].`);
-  }
-  for (const p of a.parts) if (!p.ok) lines.push(p.fill);
-  if (a.hits.some(h => h.type === "future")) lines.push("Show ranges and the assumptions behind them. List the main risks.");
-  lines.push("Before answering, tell me what you would still have to guess.");
-  return lines.join("\n");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let aiItems = [], dismissed = [], aiState = "", aiNote = "";
+function readAiAnswer() {
+  const text = $("aiAnswer").value.trim();
+  aiItems = []; dismissed = []; aiNote = "";
+  if (!text) { aiState = ""; return; }
+  const o = parseAi(text);
+  const list = o ? (Array.isArray(o.P1) ? o.P1 : Object.values(o).find(Array.isArray)) : null;
+  aiState = list ? "ok" : "bad";
+  aiItems = list || [];
+}
+function aiStatusText(a) {
+  if (aiNote) return aiNote;
+  if (aiState === "bad") return "Could not read that answer. Copy your AI's whole reply and paste it here again.";
+  if (aiState !== "ok") return "";
+  if (!aiItems.length) return "Your AI found nothing to add.";
+  const used = a.hits.filter(h => h.ai).length;
+  return `Your AI suggested ${aiItems.length}. ${used ? `Marked with a dashed outline: ${used}.` : "None were added."}` +
+    (used < aiItems.length ? " The rest were already marked, already counted under Input, removed by you, explained in your prompt, or not in it." : "");
 }
 
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let team = { avoid: [], require: [], ignored: [] }, lastAnalysis = null;
+// Link rules are only saved once edited.
+function readTeam(save) {
+  team = parseTeam($("teamRules").value);
+  if (save) { try { localStorage.setItem("promptcheck.teamRules", $("teamRules").value); } catch (e) {} }
+  $("teamStatus").textContent = team.ignored.length
+    ? `Line${team.ignored.length > 1 ? "s" : ""} ${team.ignored.join(", ")} ${team.ignored.length > 1 ? "were" : "was"} not understood. Start each line with "avoid:" or "require:".`
+    : "";
+}
+const toB64 = s => { const bytes = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < bytes.length; i += 4096) bin += String.fromCharCode(...bytes.subarray(i, i + 4096)); return btoa(bin); };
+const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+
+// Habits: once per prompt, on Copy, in this browser only.
+function loadHabits() {
+  try {
+    const h = JSON.parse(localStorage.getItem("promptcheck.habits"));
+    return h && typeof h === "object" ? { checks: +h.checks || 0, missing: h.missing || {}, types: h.types || {}, seen: Array.isArray(h.seen) ? h.seen : [] } : null;
+  } catch (e) { return null; }
+}
+let recheckedText = "", justRechecked = false, lastPrompt = "";
+function recordHabits(a, prompt) {
+  if (EXAMPLES.some(e => e[1] === prompt) || prompt.trim() === recheckedText) return;
+  try {
+    const h = loadHabits() || { checks: 0, missing: {}, types: {}, seen: [] };
+    const key = String(prompt.length) + ":" + prompt.slice(0, 40) + prompt.slice(-40);
+    if (h.seen.includes(key)) return;
+    h.seen = [...h.seen, key].slice(-200);
+    h.checks++;
+    for (const p of a.parts) if (!p.ok) h.missing[p.key] = (h.missing[p.key] || 0) + 1;
+    for (const t of new Set(a.hits.map(x => x.type))) h.types[t] = (h.types[t] || 0) + 1;
+    localStorage.setItem("promptcheck.habits", JSON.stringify(h));
+  } catch (e) {}
+  showHabits();
+}
+const TYPE_NAMES = { vague: "vague words", universal: "all-or-nothing words", mind: "things the AI was not told about", future: "asking for predictions", team: "words your team avoids" };
+function showHabits() {
+  showHabitTip();
+  const h = loadHabits();
+  if (!h || !h.checks) { $("habitsText").textContent = "Nothing yet. Each time you copy a clearer prompt, this page notes which gaps your prompt had, on this device only. After a few prompts you will see your patterns here."; return; }
+  const top = (o, label) => Object.entries(o).filter(([k, n]) => label(k) && +n > 0).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([k, n]) => `${label(k)} (${n} of ${h.checks})`);
+  const miss = top(h.missing, k => MISSING_TEXT[k] && (MISSING_TEXT[k].charAt(0).toLowerCase() + MISSING_TEXT[k].slice(1))), types = top(h.types, k => TYPE_NAMES[k]);
+  $("habitsText").textContent = `From ${h.checks} prompt${h.checks > 1 ? "s" : ""} you checked on this device. ` +
+    (miss.length ? `What you most often leave out: ${miss.join(", ")}. ` : "") +
+    (types.length ? `Most common guess words: ${types.join(", ")}.` : "");
+}
+
+function renderCompare() {
+  const A = $("answerA").value.trim(), B = $("answerB").value.trim();
+  if (!A || !B) { $("compareOut").innerHTML = A || B ? '<p class="muted" style="margin:0;">Paste both answers to compare them.</p>' : ""; return; }
+  const c = compareAnswers(A, B);
+  const row = (label, k) => `<tr><td>${label}</td><td>${c.a[k]}</td><td>${c.b[k]}</td></tr>`;
+  const notes = [], s = n => (Math.abs(n) === 1 ? "" : "s");
+  const dq = c.a.questions - c.b.questions, dh = c.a.hedges - c.b.hedges, dn = c.b.specifics - c.a.specifics;
+  if (dq) notes.push(dq > 0 ? `asked you ${dq} fewer question${s(dq)} back` : `asked you ${-dq} more question${s(dq)} back`);
+  if (dh) notes.push(dh > 0 ? `hedged ${dh} fewer time${s(dh)}` : `hedged ${-dh} more time${s(dh)}`);
+  if (dn) notes.push(dn > 0 ? `gave ${dn} more specific number${s(dn)}` : `gave ${-dn} fewer specific number${s(dn)}`);
+  if (c.a.words && Math.abs(c.b.words - c.a.words) / c.a.words > 0.25) notes.push(`was ${c.b.words > c.a.words ? "longer" : "shorter"} (${c.b.words} words vs ${c.a.words})`);
+  $("compareOut").innerHTML = `<table class="compare"><thead><tr><th>Signal</th><th>Original</th><th>Clearer</th></tr></thead><tbody>` +
+    row("Questions it asked you back", "questions") + row("Hedging words (it depends, might, could...)", "hedges") +
+    row("Specific numbers", "specifics") + row("Length in words", "words") + `</tbody></table>` +
+    `<p class="muted" style="margin:8px 0 0;">${notes.length ? `With your clearer prompt, the AI ${notes.join(", ")}.` : "No clear difference on these signals."} Read both: these are simple counts, not a grade.</p>`;
+}
+
+const KIND = { vague: "Vague", universal: "Too broad", mind: "The AI was not told", future: "Asks for a prediction", team: "Your team's rule" };
+const MISSING_TEXT = {
+  goal: "Say what the AI should do", input: "Paste in the material you mention", audience: "Say who it is for",
+  format: "Say how the answer should look", limits: "Say what the AI must not do", done: "Say what you will do with the answer"
+};
+const GENERIC_VAGUE = FLAGS.find(f => f.type === "vague").q;
+const HABIT_TEXT = { goal: "what the AI should do", input: "the material you mention", audience: "who it is for", format: "how the answer should look", limits: "what to avoid", done: "what you will do with the answer" };
 
 function render() {
   const prompt = $("prompt").value;
-  const a = analyze(prompt);
+  const opts = { task: $("task").value, team };
+  const a = analyze(prompt, aiItems, dismissed, opts);
+  lastAnalysis = a;
+  const has = !!prompt.trim();
+  const skipped = (TASKS[$("task").value] || TASKS.general).skip;
+  $("taskNote").textContent = skipped.length ? `Skipped for this type: ${skipped.map(k => MISSING_TEXT[k].replace(/^Say /, "saying ")).join(", ")}.` : "Every check applies.";
+
+  // Fix list: goal and material first, then guess words, then the rest.
+  const missing = has ? a.parts.filter(p => !p.ok) : [];
+  const qs = [], number = {};
+  for (const p of missing) if (p.key === "goal" || p.key === "input") qs.push(partQuestion(p));
+  for (const h of a.hits) {
+    const key = h.text.toLowerCase();
+    if (key in number) continue;
+    number[key] = qs.length + 1;
+    qs.push(hitQuestion(h));
+  }
+  for (const p of missing) if (p.key !== "goal" && p.key !== "input") qs.push(partQuestion(p));
+  for (const r of a.teamMissing) qs.push(teamQuestion(r));
+  questions = qs;
+  const items = qs.map((q, i) => `<li class="${q.cls}${(answers[q.key] || "").trim() ? " answered" : ""}"><span class="what">${q.what}</span><span class="why">${esc(q.ask)}</span>` +
+    (q.big ? `<textarea class="answer" data-key="${esc(q.key)}" rows="3" aria-label="${esc(q.ask)}" placeholder="${esc(q.ph)}">${esc(answers[q.key] || "")}</textarea>`
+           : `<input class="answer" type="text" data-key="${esc(q.key)}" aria-label="${esc(q.ask)}" placeholder="${esc(q.ph)}" value="${esc(answers[q.key] || "")}">`) + `</li>`);
+  $("fixList").innerHTML = items.join("");
+  $("fixTitle").textContent = !has ? "" : items.length ? `Fix ${items.length === 1 ? "this 1 thing" : `these ${items.length} things`}:` : "";
+  if (has && !items.length) $("fixList").innerHTML = '<li class="missing"><span class="what">Nothing to fix. It is clear enough to send.</span><span class="why">The AI should not have to guess.</span></li>';
+  $("aiStatus").textContent = aiStatusText(a);
+
   let html = "", pos = 0;
-  for (const h of a.hits) { html += esc(prompt.slice(pos, h.start)) + `<mark class="${h.type}">${esc(h.text)}</mark>`; pos = h.end; }
+  for (const h of a.hits) { html += esc(prompt.slice(pos, h.start)) + `<mark class="${h.type}${h.ai ? " ai" : ""}">${esc(h.text)}<sup class="n" aria-hidden="true">${number[h.text.toLowerCase()]}</sup></mark>`; pos = h.end; }
   html += esc(prompt.slice(pos));
-  $("marked").innerHTML = prompt.trim() ? html : '<span class="empty">Your marked-up prompt appears here.</span>';
-  $("flags").innerHTML = a.hits.length
-    ? a.hits.map(h => `<li class="${h.type}"><b>"${esc(h.text)}"</b><small>${esc(h.q)}</small></li>`).join("")
-    : (prompt.trim() ? '<li>No guess words found.</li>' : "");
-  $("parts").innerHTML = a.parts.map(p => `<div class="part"><span>${p.name}</span><span class="${p.ok ? "ok" : "no"}">${p.ok ? "Yes" : "Missing"}</span>${p.ok ? "" : `<small>${esc(p.hint)}</small>`}</div>`).join("");
-  $("clarity").textContent = `${a.clarity} / 40`;
+  $("marked").innerHTML = has ? html : '<span class="empty">Paste a prompt above to see it here.</span>';
+
   $("scoreText").textContent = a.score;
   $("arc").setAttribute("stroke-dashoffset", (276.46 * (1 - a.score / 100)).toFixed(2));
   $("arc").setAttribute("stroke", a.score >= 75 ? "var(--good)" : a.score >= 45 ? "var(--universal-ink)" : "var(--bad)");
-  $("verdict").textContent = a.score >= 75 ? "Clear enough to send" : a.score >= 45 ? "The AI will guess some of this" : "The AI will guess most of this";
-  $("verdictSub").textContent = `${a.score} out of 100: ${a.coverage} coverage, ${a.clarity} clarity`;
-  $("sharp").textContent = prompt.trim() ? sharpen(prompt, a) : "";
+  const guesses = Object.keys(number).length, gaps = missing.length + a.teamMissing.length;
+  $("verdict").textContent = !has ? "Waiting for a prompt" : !items.length ? "Clear enough to send" : a.score >= 75 ? "Good to send. A little clearer is possible." : a.score >= 45 ? "The AI will guess some of this" : "The AI will guess most of this";
+  $("verdictSub").textContent = !has ? "Score out of 100" : !items.length ? "Nothing for the AI to guess." :
+    `It would have to guess ${guesses} word${guesses === 1 ? "" : "s"}` + (gaps ? ` and is missing ${gaps} thing${gaps === 1 ? "" : "s"}.` : ".");
+  buildFinal();
+  $("fixHint").textContent = justRechecked && items.length ? "Checked again. A few words in your answers could still mean different things: answer these too, or skip them." : "Answer each one in its box. Skip any you do not know. Your answers build your clearer prompt in step 3.";
+  $("fixHint").hidden = !(has && items.length);
+
   const ex = EXAMPLES.find(e => e[1] === prompt);
+  $("exampleNote").hidden = !ex;
   $("example").value = ex ? String(EXAMPLES.indexOf(ex)) : "own";
   $("exampleBox").hidden = !(ex && ex[2]);
-  $("fixGrid").classList.toggle("two", !!(ex && ex[2]));
   $("finished").textContent = ex && ex[2] ? ex[2] : "";
-  $("finishedScore").textContent = ex && ex[2] ? `Filled in like this, it scores ${analyze(ex[2]).score}.` : "";
+  $("finishedScore").textContent = ex && ex[2] ? `(scores ${analyze(ex[2], [], [], opts).score})` : "";
+  showHabitTip();
+}
+
+// Each question turns an answer into one line of the clearer prompt.
+let questions = [], answers = {};
+const PART_Q = {
+  goal: { ask: "What should the AI do?", line: v => `Task: ${v}` },
+  input: { ask: "Paste the material here (the post, email, code or text you mean).", line: v => `Here is the material:\n${v}`, big: true },
+  audience: { ask: "Who is the answer for?", line: v => `Audience: ${v}.` },
+  format: { ask: "How should the answer look?", line: v => `Format: ${v}.` },
+  limits: { ask: "What should the AI avoid?", line: v => `Avoid: ${v.replace(/^(do not|don't|dont|never|no|avoid)\s+/i, "")}.`, ph: "e.g. jargon, changing my main point, made-up numbers" },
+  done: { ask: "What will you do with the answer?", line: v => `Done means: ${v}.` }
+};
+function partQuestion(p) {
+  const ex = p.hint.split("e.g. ")[1];
+  return { key: "p:" + p.key, cls: "missing", what: MISSING_TEXT[p.key], ask: PART_Q[p.key].ask, ph: PART_Q[p.key].ph || (ex ? `e.g. ${ex.replace(/\.$/, "")}` : "Paste it here"), big: !!PART_Q[p.key].big, line: PART_Q[p.key].line };
+}
+function hitQuestion(h) {
+  const what = `"<code>${esc(h.text)}</code>" <span class="muted">${KIND[h.type] || ""}</span>` +
+    (h.ai ? `<span class="tag">Your AI</span><button type="button" class="x" data-phrase="${esc(h.text)}" aria-label="Remove the suggestion ${esc(h.text)}">Remove</button>` : "");
+  if (h.type === "future") return { key: "h:" + h.text.toLowerCase(), cls: h.type, what, ask: `Nobody can know this. What should the AI show instead of "${h.text}"?`, ph: "e.g. ranges, past trends and the assumptions behind them", line: v => `Instead of "${h.text}": show ${v}.` };
+  const ask = h.q === GENERIC_VAGUE ? `What exactly do you mean by "${h.text}"?` : h.q;
+  return { key: "h:" + h.text.toLowerCase(), cls: h.type, what, ask, ph: "Say it in your own words", line: v => `By "${h.text}" I mean ${v}.` };
+}
+function teamQuestion(r) {
+  const word = r.word.charAt(0).toUpperCase() + r.word.slice(1);
+  return { key: "t:" + r.word.toLowerCase(), cls: "team", what: `Include "${esc((r.words || [r.word]).join(" or "))}"<span class="tag">Your team</span>`, ask: r.note || "Your team asks for this in every prompt.", ph: "Your answer", line: v => `${word}: ${v}` };
+}
+
+// Original prompt plus one line per answer.
+function buildFinal() {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) { $("finalPrompt").textContent = "Your clearer prompt appears here once you paste a prompt in step 1."; $("answeredCount").textContent = ""; return; }
+  const lines = questions.map(q => (answers[q.key] || "").trim() ? q.line(answers[q.key].trim().replace(/[.\s]+$/, "")) : null).filter(Boolean);
+  const done = lines.length, total = questions.length;
+  const closing = "If anything is unclear, ask me before you answer.";
+  $("finalPrompt").textContent = [prompt, ...(lines.length ? ["", ...lines] : []), ...(prompt.includes(closing) ? [] : ["", closing])].join("\n");
+  $("answeredCount").textContent = !total ? "Nothing left to answer. It is ready: copy it and send it." : done === total ? `All ${total} answered. Copy it and send it, or check it again.` : `${done} of ${total} answered. Skip any you do not know: the AI will ask or guess.`;
+  $("copied").hidden = true;
+}
+
+function showHabitTip() {
+  const h = loadHabits();
+  const top = h && h.checks >= 3 ? Object.entries(h.missing).filter(([k, n]) => MISSING_TEXT[k] && +n > 0).sort((x, y) => y[1] - x[1])[0] : null;
+  $("habitTip").hidden = !top;
+  if (top) $("habitTip").textContent = `Your habit: you most often leave out ${HABIT_TEXT[top[0]]} (${top[1]} of ${h.checks} prompts).`;
 }
 
 function $(id) { return document.getElementById(id); }
 
 $("example").innerHTML = '<option value="own">Your own prompt</option>' + EXAMPLES.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join("");
 $("example").addEventListener("change", e => {
+  answers = {};
   $("prompt").value = e.target.value === "own" ? "" : EXAMPLES[+e.target.value][1];
+  $("aiAnswer").value = ""; readAiAnswer();
   render();
   if (e.target.value === "own") $("prompt").focus();
 });
 
-// Theme: follows the device until the visitor picks one; the choice is remembered on this device only.
+// Theme follows the device until chosen.
 function effectiveTheme() {
   return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 }
@@ -373,16 +738,117 @@ $("theme").addEventListener("click", () => {
   setTheme(next);
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
-$("prompt").addEventListener("input", render);
-$("clear").addEventListener("click", () => { $("prompt").value = ""; render(); $("prompt").focus(); });
-$("copy").addEventListener("click", () => {
-  const text = $("sharp").textContent;
-  const done = () => { $("copied").hidden = false; setTimeout(() => { $("copied").hidden = true; }, 1500); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => selectSharp());
-  } else selectSharp();
+// Clicking into an example selects it, so typing replaces it.
+$("prompt").addEventListener("focus", () => {
+  if (EXAMPLES.some(e => e[1] === $("prompt").value)) setTimeout(() => $("prompt").select(), 0);
 });
-function selectSharp() { const r = document.createRange(); r.selectNodeContents($("sharp")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+// Keep answers on edits; clear the AI reply.
+$("prompt").addEventListener("input", () => {
+  justRechecked = false;
+  if (aiNote === "Type or paste a prompt first.") aiNote = "";
+  // A pasted-over prompt is a new prompt: start its answers fresh.
+  const now = $("prompt").value;
+  if (lastPrompt && now.slice(0, 20) !== lastPrompt.slice(0, 20) && Math.abs(now.length - lastPrompt.length) > 20) answers = {};
+  lastPrompt = now;
+  if ($("aiAnswer").value.trim()) {
+    $("aiAnswer").value = ""; readAiAnswer();
+    aiNote = "You changed your prompt, so your AI's answer was cleared. Copy a new request for a deeper check.";
+  }
+  $("aiRequestText").hidden = true;
+  render();
+});
+$("clear").addEventListener("click", () => { answers = {}; $("prompt").value = ""; $("aiAnswer").value = ""; readAiAnswer(); $("aiRequestText").hidden = true; render(); $("prompt").focus(); });
+$("aiAnswer").addEventListener("input", () => { readAiAnswer(); render(); });
+$("fixList").addEventListener("click", e => {
+  const b = e.target.closest("button.x");
+  if (b) { dismissed.push(b.dataset.phrase); render(); $("fixTitle").focus(); }
+});
+$("copyAi").addEventListener("click", () => {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) { aiNote = "Type or paste a prompt first."; render(); return; }
+  aiNote = ""; render();
+  const text = aiRequest([{ id: "P1", text: prompt }]);
+  const done = () => { $("aiCopied").hidden = false; setTimeout(() => { $("aiCopied").hidden = true; }, 1500); };
+  const showIt = () => { const t = $("aiRequestText"); t.value = text; t.hidden = false; t.focus(); t.select(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(showIt);
+  else showIt();
+});
+$("copy").addEventListener("click", () => {
+  const text = $("finalPrompt").textContent;
+  if (!$("prompt").value.trim()) return;
+  if (lastAnalysis) recordHabits(lastAnalysis, $("prompt").value);
+  const left = questions.filter(q => !(answers[q.key] || "").trim()).length;
+  const show = copied => {
+    $("copiedLead").textContent = copied ? "Copied." : "Selected. Press Ctrl+C (Cmd+C on a Mac), or press and hold and choose Copy on a phone.";
+    $("copiedWarn").textContent = left ? `You skipped ${left} question${left === 1 ? "" : "s"} in step 2. That is fine: the AI will ask or guess. Answer ${left === 1 ? "it" : "them"} for a better result.` : "";
+    $("copied").hidden = false;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => show(true)).catch(() => { selectSharp(); show(false); });
+  else { selectSharp(); show(false); }
+});
+function selectSharp() { const r = document.createRange(); r.selectNodeContents($("finalPrompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+$("fixList").addEventListener("input", e => {
+  const el = e.target.closest(".answer");
+  if (!el) return;
+  answers[el.dataset.key] = el.value;
+  el.closest("li").classList.toggle("answered", !!el.value.trim());
+  buildFinal();
+});
+$("recheck").addEventListener("click", () => {
+  const text = $("finalPrompt").textContent.trim();
+  if (!$("prompt").value.trim() || !text) return;
+  answers = {};
+  recheckedText = text;
+  $("aiAnswer").value = ""; readAiAnswer();
+  $("prompt").value = text;
+  $("prompt").dispatchEvent(new Event("input"));
+  justRechecked = true;
+  render();
+  $("s2").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Task type
+$("task").innerHTML = Object.entries(TASKS).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join("");
+$("task").addEventListener("change", render);
+
+// A #team= link is shown for review, then removed from the address bar.
+function loadTeam() {
+  let text = "", fromLink = false;
+  const m = location.hash.match(/(?:^#|&)team=([^&]{1,8000})/);
+  if (m) {
+    try { text = fromB64(decodeURIComponent(m[1])); fromLink = !!text.trim(); } catch (e) { text = ""; }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  if (!fromLink) { try { text = localStorage.getItem("promptcheck.teamRules") || ""; } catch (e) {} }
+  $("teamRules").value = text.slice(0, 2000);
+  readTeam(false);
+  $("teamFromLink").hidden = !fromLink;
+  if (m) {
+    $("toolsBox").open = true;
+    $("teamBox").open = true;
+    if (!fromLink) $("teamStatus").textContent = "That team link could not be read. Ask for a new link.";
+  }
+}
+loadTeam();
+window.addEventListener("hashchange", () => { if (/team=/.test(location.hash)) { loadTeam(); render(); } });
+$("teamRules").addEventListener("input", () => { readTeam(true); $("teamFromLink").hidden = true; render(); });
+$("teamLink").addEventListener("click", () => {
+  const rules = $("teamRules").value.trim();
+  if (!rules) { $("teamStatus").textContent = "Add at least one rule first."; return; }
+  const link = location.origin + location.pathname + "#team=" + encodeURIComponent(toB64(rules));
+  const done = () => { $("teamCopied").hidden = false; setTimeout(() => { $("teamCopied").hidden = true; }, 1500); };
+  const showIt = () => { const t = $("teamLinkText"); t.value = link; t.hidden = false; t.focus(); t.select(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done).catch(showIt);
+  else showIt();
+});
+
+// Habits
+$("habitsReset").addEventListener("click", () => { try { localStorage.removeItem("promptcheck.habits"); } catch (e) {} showHabits(); });
+showHabits();
+
+// Compare two answers
+$("answerA").addEventListener("input", renderCompare);
+$("answerB").addEventListener("input", renderCompare);
 
 $("prompt").value = EXAMPLES[0][1];
 render();
