@@ -60,14 +60,24 @@ With the deeper check (v3, one Claude run, 2026-12-04):
 
 The first run had 5 false alarms on this set; one rule was added after seeing them, so these 12 prompts are no longer an unseen test for that rule. This was one run, with all 44 prompts sent to the AI in one request; the page checks one prompt at a time, and AI answers vary between runs. The test set is small and was labeled by the builder. Full details and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
+Fresh test (2026-12-04, after v3 was finished): 20 new prompts, written and labeled by a separate AI agent that was not allowed to open the tool, its word lists or the first 44 prompts. Labels were frozen before the first run, and no rule was changed after. The Rules + AI column is one Claude run, with all 20 prompts in one request.
+
+| Fresh set (20 prompts, 21 gaps) | Rules only | Rules + AI |
+|---|---|---|
+| Gaps caught | 19% | 76% |
+| False alarms | 6 | 7 |
+
+On truly new prompts the rules alone catch little, and they raise false alarms the first 44 prompts never showed. The AI step does most of the finding. Both are real limits; details in [eval/RESULTS.md](eval/RESULTS.md).
+
 Run the test yourself (needs Node.js):
 
 ```
 node eval/run_eval.js holdout --show-misses
 node eval/run_eval.js holdout --ai eval/ai_answer_claude_2026-12-04.txt
+node eval/run_eval.js fresh --set eval/testset_fresh.json --ai eval/ai_answer_fresh_claude_2026-12-04.txt
 ```
 
-To measure with your own AI: `node eval/make_ai_request.js`, paste `eval/ai_request.txt` into a new chat, save the reply, and pass it with `--ai`.
+To measure with your own AI: `node eval/make_ai_request.js`, paste `eval/ai_request.txt` into a new chat, save the reply, and pass it with `--ai`. For the fresh set, add `--set eval/testset_fresh.json` to both commands and paste `eval/ai_request_fresh.txt` instead.
 
 Found a phrase it misses? Open an issue with the prompt. Every miss becomes a test case for the next version.
 
