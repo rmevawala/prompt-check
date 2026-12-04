@@ -1,0 +1,133 @@
+{
+  "P1": [
+    {"phrase": "the same thing as before", "type": "mind", "question": "Which task from before do you mean, and what exactly did it involve?"},
+    {"phrase": "the other client", "type": "mind", "question": "Which client do you mean?"}
+  ],
+  "P2": [
+    {"phrase": "take care of me", "type": "vague", "question": "What would it need to do: give you rental income, a place to live, or value to sell?"},
+    {"phrase": "Where will housing prices be", "type": "future", "question": "Nobody can know prices 20 years from now. Would ranges built on past trends help instead?"},
+    {"phrase": "will grow", "type": "future", "question": "What signs of growth would you accept, since future growth can't be known for sure?"},
+    {"phrase": "safe", "type": "vague", "question": "Safe how: low crime, low risk from natural disasters, or a stable price?"}
+  ],
+  "P3": [
+    {"phrase": "the documentation", "type": "mind", "question": "Documentation for which product, code or project?"},
+    {"phrase": "like we discussed", "type": "mind", "question": "What did that discussion decide about scope, format and audience?"}
+  ],
+  "P4": [
+    {"phrase": "this meeting", "type": "mind", "question": "Which meeting? Can you share the transcript or notes?"}
+  ],
+  "P5": [],
+  "P6": [
+    {"phrase": "this job", "type": "mind", "question": "Which job? Can you share the posting and your background?"},
+    {"phrase": "stand out", "type": "vague", "question": "Stand out how: a bold tone, a strong story, particular achievements?"}
+  ],
+  "P7": [
+    {"phrase": "never make mistakes", "type": "universal", "question": "No one can promise zero mistakes. Which kinds of mistakes matter most to you?"}
+  ],
+  "P8": [
+    {"phrase": "this", "type": "mind", "question": "What should be reviewed? Can you share it?"},
+    {"phrase": "the usual issues", "type": "universal", "question": "Which issues exactly: grammar, formatting, logic, style?"}
+  ],
+  "P9": [
+    {"phrase": "the thing", "type": "mind", "question": "Which thing do you mean?"},
+    {"phrase": "we talked about yesterday", "type": "mind", "question": "What did that conversation decide? I don't have it here."}
+  ],
+  "P10": [],
+  "P11": [],
+  "P12": [],
+  "P13": [
+    {"phrase": "this presentation", "type": "mind", "question": "Which presentation? Can you share it?"},
+    {"phrase": "modern", "type": "vague", "question": "Modern how: minimal layout, new fonts, a particular style you like?"},
+    {"phrase": "engaging", "type": "vague", "question": "Engaging for which audience, and in what way: visuals, stories, interaction?"}
+  ],
+  "P14": [
+    {"phrase": "nice", "type": "vague", "question": "Should it be just friendly, or friendly but firm about a deadline for the repair?"}
+  ],
+  "P15": [],
+  "P16": [],
+  "P17": [
+    {"phrase": "good school", "type": "vague", "question": "Good by what standard: academics, cost, distance, special programs? And what age or grade level?"}
+  ],
+  "P18": [
+    {"phrase": "this email", "type": "mind", "question": "Which email? Can you share it?"},
+    {"phrase": "smarter", "type": "vague", "question": "Smarter how: more formal, more concise, more expert-sounding, better argued?"}
+  ],
+  "P19": [
+    {"phrase": "our sales data", "type": "mind", "question": "Which data, for what period? Can you share it?"},
+    {"phrase": "what's going on", "type": "vague", "question": "What do you want to understand: trends, a drop, top products, forecasts?"}
+  ],
+  "P20": [],
+  "P21": [],
+  "P22": [],
+  "P23": [
+    {"phrase": "As always", "type": "universal", "question": "What is the usual style you mean? I don't have earlier examples."},
+    {"phrase": "it", "type": "mind", "question": "What should I work on?"},
+    {"phrase": "brief", "type": "vague", "question": "How brief: a word count or a number of lines?"},
+    {"phrase": "make it pop", "type": "vague", "question": "Pop how: bolder wording, visual formatting, a stronger hook?"}
+  ],
+  "P24": [],
+  "P25": [
+    {"phrase": "the right way", "type": "universal", "question": "Is there a single right way, or do you want options suited to your situation?"},
+    {"phrase": "difficult employee", "type": "vague", "question": "Difficult how: poor performance, attitude, conflict with others, missing work?"}
+  ],
+  "P26": [],
+  "P27": [
+    {"phrase": "a good time", "type": "future", "question": "Good by what measure, rates, prices or your own finances, and where? Future prices can't be known."}
+  ],
+  "P28": [
+    {"phrase": "everything", "type": "universal", "question": "Which parts of AI interest you, and at what level of depth?"}
+  ],
+  "P29": [
+    {"phrase": "Optimize", "type": "vague", "question": "Optimize for what: time, energy, health, productivity?"},
+    {"phrase": "my morning routine", "type": "mind", "question": "What does your routine look like now?"}
+  ],
+  "P30": [],
+  "P31": [],
+  "P32": [
+    {"phrase": "best", "type": "vague", "question": "Best by what measure: growth, dividends, low risk, your time horizon?"},
+    {"phrase": "definitely go up", "type": "future", "question": "No one can guarantee future prices. Would an analysis of risk and return help instead?"}
+  ],
+  "P33": [
+    {"phrase": "my code", "type": "mind", "question": "Which code? Can you share it, and say which language it is in?"},
+    {"phrase": "Clean up", "type": "vague", "question": "Clean up how: formatting, naming, structure, removing dead code?"},
+    {"phrase": "optimize everything", "type": "universal", "question": "Optimize for what, speed, memory or readability, and which parts matter most?"}
+  ],
+  "P34": [
+    {"phrase": "some ideas", "type": "vague", "question": "Ideas for what: marketing, new products, cutting costs, growth?"},
+    {"phrase": "my business", "type": "mind", "question": "What is your business, and what stage is it at?"}
+  ],
+  "P35": [
+    {"phrase": "this resume", "type": "mind", "question": "Which resume? Can you share it, along with the roles you're targeting?"},
+    {"phrase": "Polish", "type": "vague", "question": "Polish how: wording, formatting, stressing achievements, tailoring it to a role?"}
+  ],
+  "P36": [
+    {"phrase": "actually works", "type": "vague", "question": "Works toward what goal: strength, weight loss, endurance? And how much time and equipment do you have?"}
+  ],
+  "P37": [],
+  "P38": [
+    {"phrase": "this contract", "type": "mind", "question": "Which contract? Can you share it?"},
+    {"phrase": "fair", "type": "vague", "question": "Fair to whom, and compared with what, market norms or your own priorities?"}
+  ],
+  "P39": [],
+  "P40": [
+    {"phrase": "something", "type": "vague", "question": "What format: a tagline, a social post, an email, a press release?"},
+    {"phrase": "catchy", "type": "vague", "question": "Catchy in what tone: playful, bold, premium?"},
+    {"phrase": "our launch", "type": "mind", "question": "What are you launching, and who is the audience?"}
+  ],
+  "P41": [
+    {"phrase": "healthier", "type": "vague", "question": "Healthier in what area: diet, fitness, sleep, stress? And what is your starting point?"}
+  ],
+  "P42": [
+    {"phrase": "it", "type": "mind", "question": "What should I fix?"},
+    {"phrase": "you know what I mean", "type": "mind", "question": "What exactly is wrong, and what should it do instead?"}
+  ],
+  "P43": [
+    {"phrase": "next big thing in tech", "type": "future", "question": "This can't be known. Would emerging trends with evidence behind them help, and over what time frame?"}
+  ],
+  "P44": [
+    {"phrase": "my linkedin post", "type": "mind", "question": "Which post? Can you share it?"},
+    {"phrase": "better", "type": "vague", "question": "Better how: more engagement, clearer, shorter, stronger hook?"},
+    {"phrase": "more professional", "type": "vague", "question": "Professional in what way: more formal tone, fewer emojis, an industry voice?"},
+    {"phrase": "like last time", "type": "mind", "question": "What did you change last time? I don't have that conversation."}
+  ]
+}

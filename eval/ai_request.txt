@@ -1,0 +1,244 @@
+Check the prompts below before they are sent to an AI. Do not answer them.
+
+Find the words or short phrases a careful listener would have to ask about, using the NLP Meta Model:
+- vague: a word whose meaning the reader would have to guess (better how? by whose standard?)
+- universal: an all-or-nothing word, or an unexplained "usual" (which ones, exactly?)
+- mind: something that assumes the reader already knows it (an earlier conversation, an unnamed person, thing or project)
+- future: asks for a prediction nobody can know
+
+Rules:
+- Copy each phrase exactly as it is written in the prompt, 1 to 5 words.
+- Only flag a phrase if not knowing what it means would really change the answer. A clear prompt gets an empty list.
+- Do not flag a phrase the prompt already explains (for example: By "nice" I mean outdoors).
+- Only flag words that are actually in the prompt, not information that is missing.
+
+Reply with JSON only. Include every prompt id (P1 to P44), with an empty list when there is nothing to flag. Shape:
+{"P1": [{"phrase": "exact words from the prompt", "type": "vague, universal, mind or future", "question": "the question you would ask"}], "P2": []}
+
+Prompt P1:
+<<<
+Can you do the same thing as before but for the other client
+>>>
+
+Prompt P2:
+<<<
+I want to buy a property now that will take care of me when I retire in 20 years. Where will housing prices be by then? Find me somewhere that will grow and stay safe.
+>>>
+
+Prompt P3:
+<<<
+Write the documentation like we discussed
+>>>
+
+Prompt P4:
+<<<
+Summarize this meeting
+>>>
+
+Prompt P5:
+<<<
+Plan a 5 day trip to Portugal for my family in June. Two kids under 10, budget $4,000 not counting flights. We like beaches and food, not museums. Give me a day by day table.
+>>>
+
+Prompt P6:
+<<<
+Write a cover letter for this job, make it stand out
+>>>
+
+Prompt P7:
+<<<
+Always respond in a professional tone and never make mistakes
+>>>
+
+Prompt P8:
+<<<
+review this and fix the usual issues
+>>>
+
+Prompt P9:
+<<<
+Do the thing we talked about yesterday
+>>>
+
+Prompt P10:
+<<<
+Create a budget spreadsheet for a family of four with $6,500 monthly take-home pay. Categories as rows, months as columns, include a 10% savings line. No investment advice.
+>>>
+
+Prompt P11:
+<<<
+Explain how mortgages work to my 16 year old in under 200 words, using a pizza example. Avoid jargon.
+>>>
+
+Prompt P12:
+<<<
+Write a haiku about autumn for a kids' poetry class, no rhyming words, simple vocabulary.
+>>>
+
+Prompt P13:
+<<<
+Make this presentation look more modern and engaging
+>>>
+
+Prompt P14:
+<<<
+Write a nice email to my landlord about the broken heater, keep it short
+>>>
+
+Prompt P15:
+<<<
+Compare renting vs buying in Austin for someone earning $90k who plans to stay 4 years. Show a table of monthly costs and the break-even year. Use ranges, not exact predictions.
+>>>
+
+Prompt P16:
+<<<
+Create a weekly meal plan for two adults, vegetarian, under $100 a week, no mushrooms, 30 minutes max per dinner. Table with shopping list.
+>>>
+
+Prompt P17:
+<<<
+Find me a good school for my son
+>>>
+
+Prompt P18:
+<<<
+Make this email sound smarter
+>>>
+
+Prompt P19:
+<<<
+Analyze our sales data and tell me what's going on
+>>>
+
+Prompt P20:
+<<<
+Write a 3-sentence product description for a handmade ceramic mug, for an Etsy listing aimed at coffee lovers. Mention it is dishwasher safe. Do not use the word artisan.
+>>>
+
+Prompt P21:
+<<<
+Write a toast for my sister's wedding. Funny but not embarrassing, 2 minutes long, mention our trip to Italy and her husband Sam.
+>>>
+
+Prompt P22:
+<<<
+Recommend three laptops under $1,200 for a college student studying graphic design, with a comparison table of price, weight and screen quality. Skip gaming laptops.
+>>>
+
+Prompt P23:
+<<<
+As always, keep it brief and make it pop
+>>>
+
+Prompt P24:
+<<<
+Summarize the article below in 5 bullet points for a busy executive. Plain English, under 100 words. Do not add opinions. The goal is to decide whether to read it in full.
+
+Article: Mortgage rates eased this month as more sellers listed homes, giving buyers more choice in many regions.
+>>>
+
+Prompt P25:
+<<<
+What's the right way to handle a difficult employee?
+>>>
+
+Prompt P26:
+<<<
+Draft a reply to the email below declining the meeting politely and suggesting next Tuesday instead. Under 80 words.
+
+Email: Hi, can we meet Thursday at 3 to go over the proposal? Let me know what works for you.
+>>>
+
+Prompt P27:
+<<<
+Is it a good time to buy a house?
+>>>
+
+Prompt P28:
+<<<
+Tell me everything about AI
+>>>
+
+Prompt P29:
+<<<
+Optimize my morning routine
+>>>
+
+Prompt P30:
+<<<
+Estimate how much it will cost to renovate a 1990s kitchen of about 150 square feet in Philadelphia, mid-range finishes. Give low, likely and high ranges and list what drives the cost.
+>>>
+
+Prompt P31:
+<<<
+Translate the text below into Spanish for a Mexican audience, informal tone, keep the brand name Lumo in English.
+
+Text: Meet Lumo, the lamp that wakes you up gently with light, not noise.
+>>>
+
+Prompt P32:
+<<<
+Give me the best stocks to buy right now that will definitely go up
+>>>
+
+Prompt P33:
+<<<
+Clean up my code and optimize everything
+>>>
+
+Prompt P34:
+<<<
+Give me some ideas for my business
+>>>
+
+Prompt P35:
+<<<
+Polish this resume so it gets me more interviews
+>>>
+
+Prompt P36:
+<<<
+I need a workout plan that actually works
+>>>
+
+Prompt P37:
+<<<
+Help me understand why my plants keep dying. They're basil and mint on a north-facing windowsill, watered every day. Give me the 3 most likely causes and a fix for each.
+>>>
+
+Prompt P38:
+<<<
+Tell me if this contract is fair
+>>>
+
+Prompt P39:
+<<<
+Rewrite the paragraph below so a non-technical manager can understand it. Keep all the numbers. Under 120 words.
+
+Our ingestion pipeline currently batches events every 30 seconds, which adds up to half a minute of delay before dashboards update.
+>>>
+
+Prompt P40:
+<<<
+Write something catchy for our launch
+>>>
+
+Prompt P41:
+<<<
+Help me get healthier
+>>>
+
+Prompt P42:
+<<<
+Fix it, you know what I mean
+>>>
+
+Prompt P43:
+<<<
+Predict the next big thing in tech
+>>>
+
+Prompt P44:
+<<<
+make my linkedin post better and more professional like last time
+>>>
